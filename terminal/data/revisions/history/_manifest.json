@@ -1,8 +1,8 @@
 {
-  "asof": "2026-11-26",
+  "asof": "2026-11-27",
   "n_files": 1980,
-  "n_written": 284,
-  "n_unchanged": 1696,
+  "n_written": 4,
+  "n_unchanged": 1976,
   "n_skipped_no_symbol": 233,
   "n_skipped_short": 10,
   "bytes_total": 34448181
