@@ -1,40 +1,40 @@
 {
-  "asof": "2026-12-07",
+  "asof": "2026-12-08",
   "tiles": {
     "vix": {
-      "level": 15.06,
-      "pctile_20d": 10.0,
-      "pctile_50d": 36.0,
-      "pctile_252d": 61.11,
-      "trend": -1.42,
-      "momentum": -1.48,
+      "level": 14.43,
+      "pctile_20d": 5.0,
+      "pctile_50d": 26.0,
+      "pctile_252d": 57.54,
+      "trend": -1.9,
+      "momentum": -1.73,
       "regime": "Normal"
     },
-    "realized_corr21": 0.26,
-    "realized_corr50": 0.3,
-    "correlation_trend": -0.04,
+    "realized_corr21": 0.23,
+    "realized_corr50": 0.29,
+    "correlation_trend": -0.05,
     "implied_corr": {
       "rho_imp": 0.32,
       "coverage_pct": 97.16,
-      "pctile_1y": 44.9,
+      "pctile_1y": 42.0,
       "available": true,
       "reason": null
     },
     "crp": {
-      "crp21": 0.06,
-      "crp50": 0.02,
+      "crp21": 0.09,
+      "crp50": 0.03,
       "available": true,
       "reason": null
     },
     "dispersion_score": {
-      "value": 51.24,
+      "value": 47.36,
       "regime": "Neutral",
       "legs": {
         "crp": null,
-        "trend": 28.09,
-        "xsdisp": 55.56,
-        "breadth": 77.5,
-        "vix": 61.11
+        "trend": 23.55,
+        "xsdisp": 55.42,
+        "breadth": 69.5,
+        "vix": 57.54
       },
       "dropped_legs": [
         "crp"
@@ -70,14 +70,14 @@
       "reason": null
     },
     "regime_shift": {
-      "score": 35.61,
+      "score": 33.84,
       "band": "Watch",
       "legs": {
-        "trend": 28.09,
-        "sector_expansion": 15.62,
-        "breadth_deterioration": 65.46,
-        "xsdisp_collapse": 44.44,
-        "vix_momentum": 21.46,
+        "trend": 23.55,
+        "sector_expansion": 24.49,
+        "breadth_deterioration": 55.91,
+        "xsdisp_collapse": 44.58,
+        "vix_momentum": 18.02,
         "crp": null
       },
       "dropped_legs": [
@@ -93,7 +93,6 @@
     }
   },
   "dates": [
-    "2021-11-09",
     "2021-11-10",
     "2021-11-11",
     "2021-11-12",
@@ -1352,11 +1351,11 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-08"
   ],
   "series": {
     "dispersion_score": [
-      58.75,
       58.29,
       56.95,
       64.41,
@@ -2615,11 +2614,11 @@
       52.96,
       51.72,
       50.03,
-      51.24
+      51.24,
+      47.36
     ],
     "market_regime": [
       "C",
-      "C",
       "D",
       "C",
       "C",
@@ -3877,10 +3876,10 @@
       "A",
       "A",
       "A",
+      "C",
       "C"
     ],
     "long_dispersion_strength": [
-      null,
       null,
       null,
       null,
@@ -5139,10 +5138,10 @@
       47.59,
       50.0,
       50.0,
+      75.0,
       75.0
     ],
     "short_dispersion_strength": [
-      null,
       null,
       null,
       null,
@@ -6401,10 +6400,10 @@
       0.0,
       0.0,
       0.0,
+      0.0,
       0.0
     ],
     "vix_pctile_252d": [
-      30.95,
       32.94,
       33.73,
       26.59,
@@ -7663,71 +7662,72 @@
       69.84,
       63.49,
       61.11,
-      61.11
+      61.11,
+      57.54
     ]
   },
   "alerts": [
     {
       "alert": "m14_1",
       "condition": "RealizedCorr21 > 25%",
-      "fired": true,
-      "value": 0.26
+      "fired": false,
+      "value": 0.23
     },
     {
       "alert": "m14_2",
       "condition": "RealizedCorr21 > 30%",
       "fired": false,
-      "value": 0.26
+      "value": 0.23
     },
     {
       "alert": "m14_3",
       "condition": "CorrelationTrend > +3%",
       "fired": false,
-      "value": -0.04
+      "value": -0.05
     },
     {
       "alert": "m14_4",
       "condition": "VIX 252d percentile > 80",
       "fired": false,
-      "value": 61.11
+      "value": 57.54
     },
     {
       "alert": "m14_5",
       "condition": "CRP21 < -5%",
       "fired": false,
-      "value": 0.06
+      "value": 0.09
     },
     {
       "alert": "m14_6",
       "condition": "Dispersion Score below 30",
       "fired": false,
-      "value": 51.24
+      "value": 47.36
     },
     {
       "alert": "m20_1",
       "condition": "Correlation Expansion: RealizedCorr21 > RealizedCorr50 + 3%",
       "fired": false,
-      "value": -0.04
+      "value": -0.05
     },
     {
       "alert": "m20_2",
       "condition": "Sector Synchronization: avg sector Corr21 rose > 10pt in 20 trading days",
       "fired": false,
-      "value": -0.12
+      "value": -0.08
     },
     {
       "alert": "m20_3",
       "condition": "Dispersion Collapse: CrossSectionalDispersion below its 20th 3y-percentile",
       "fired": false,
-      "value": 65.87
+      "value": 46.16
     },
     {
       "alert": "m20_4",
       "condition": "Macro Regime Warning: CorrelationTrend > +3% AND VIX 252d percentile > 70",
       "fired": false,
       "value": {
-        "trend": -0.04,
-        "vix_pctile252": 61.11
+        "trend": -0.05,
+        "vix_pctile252": 57.54
       }
     },
     {
@@ -7735,8 +7735,8 @@
       "condition": "Correlation Shock: RealizedCorr21 > 35% AND CorrelationTrend > +5%",
       "fired": false,
       "value": {
-        "realized_corr21": 0.26,
-        "corr_trend": -0.04
+        "realized_corr21": 0.23,
+        "corr_trend": -0.05
       }
     },
     {
@@ -7758,8 +7758,8 @@
       "condition": "Systemic Risk Warning: CRP21 < -5% AND CorrelationTrend > 0",
       "fired": false,
       "value": {
-        "crp21": 0.06,
-        "corr_trend": -0.04
+        "crp21": 0.09,
+        "corr_trend": -0.05
       }
     }
   ],
@@ -7767,14 +7767,14 @@
     "inputs": {
       "realized_json": {
         "path": "C:\\Users\\Administrator\\Documents\\Projects\\Vistas\\data\\vol\\realized.json",
-        "asof": "2026-12-07"
+        "asof": "2026-12-08"
       },
       "implied_json": {
         "path": "C:\\Users\\Administrator\\Documents\\Projects\\Vistas\\data\\vol\\implied.json",
-        "asof": "2026-12-07",
+        "asof": "2026-12-08",
         "coverage_min_pct": 80.0
       },
-      "vix_csv": "C:\\Users\\Administrator\\Documents\\Projects\\Vistas\\data\\World Data PX till Dec 7, 2026.csv"
+      "vix_csv": "C:\\Users\\Administrator\\Documents\\Projects\\Vistas\\data\\World Data PX till Dec 8, 2026.csv"
     },
     "backbone_date_note": "asof = realized.json's own last date, the daily equity-return backbone; VIX and implied correlation are joined onto it by AS-OF (latest value on or before that date), never by looking ahead.",
     "null_handling": "implied correlation pending (coverage < 80%) -- every implied-dependent tile/leg (CRP, the Dispersion Score's CRP leg, both dispersion signals, the module-13 hedge color, the module-21 covered-call signal, the regime-shift score's CRP leg) reads null with this reason whenever rho_imp is null/absent for asof. The module-21 Index Hedge Signal does NOT depend on CRP and stays live.",

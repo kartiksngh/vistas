@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-04",
-  "n_files": 1981,
-  "n_written": 4,
-  "n_unchanged": 1977,
+  "asof": "2026-12-07",
+  "n_files": 1984,
+  "n_written": 461,
+  "n_unchanged": 1523,
   "n_skipped_no_symbol": 233,
-  "n_skipped_short": 10,
-  "bytes_total": 34480599
+  "n_skipped_short": 8,
+  "bytes_total": 34497731
 }
