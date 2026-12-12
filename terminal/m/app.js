@@ -6657,8 +6657,8 @@ const FUND_PANELS = [
     why: "Cash, not accounting profit, funds dividends, buybacks and debt repayment — so FCF yield is the truest 'what am I really getting' read." },
   { id: "valsnap", sec: "valpx", tag: "VALUATION · F", kind: "table",
     title: "Valuation snapshot — multiples & yields", keys: "analytics.valuation.snapshot {pe, pb, ev_ebitda, ev_sales, mcap_sales, earnings_yield, fcf_yield, mcap_collected_cr, mktcap_cr, mcap_cohort, mcap_source}",
-    what: "Today's full set of valuation multiples and yields in one table — P/E, P/B, EV/EBITDA, EV/Sales, market-cap/Sales, earnings yield, free-cash-flow yield — plus two market-cap rows and the AMFI size cohort, on the latest reported year and latest price.",
-    method: "Multiples (P/E, P/B, EV/EBITDA…) are price relative to a fundamental: lower = cheaper. Yields are their inverse and read the opposite way — earnings yield (profit ÷ price) and FCF yield (free cash ÷ price), higher = cheaper. For banks the EBITDA-based rows are blank: a lender has no operating EBITDA, so those multiples are meaningless. Two market-cap rows: 'Market cap (collected)' is the figure we collected, either AMFI's published full market cap or, where pulled, the exact NSE issued share count times the NSE price; it is never estimated from earnings. 'Market cap (derived, approx)' is the older price × (profit ÷ EPS) reconstruction, kept only as a labelled fallback (and as the consistent driver of the EV, P/B and market-cap ratio rows above). The 'Size cohort' is AMFI's SEBI Large/Mid/Small classification.",
+    what: "Today's valuation multiples and yields in one table — P/E, P/B, EV/EBITDA, EV/Sales, market-cap/Sales, earnings yield, free-cash-flow yield — plus two market-cap rows and the AMFI size cohort, on the latest reported year and latest price.",
+    method: "Multiples (P/E, P/B, EV/EBITDA…) are price relative to a fundamental: lower = cheaper. Yields are their inverse and read the opposite way — earnings yield (profit ÷ price) and FCF yield (free cash ÷ price), higher = cheaper. For banks the EBITDA-based rows are blank: a lender has no operating EBITDA, so those multiples are meaningless. The price is NSE's latest close, on the date in the last row. 'Market cap' is the number of shares NSE lists today times that close; a company that trades only on BSE shows AMFI's average of the last half-year instead, and the 'Market cap from' row says which. The ratios in this table use the share count at the last financial year-end, because the net worth, sales and debt they are compared with are from that same date; that market cap has its own row, and it is lower than today's when the company has issued shares since. P/E is blank when the last twelve months made a loss. If a company has split off a business since its last accounts, the ratios stay on the price before the split-off, and the price date shows it. The 'Size cohort' is AMFI's SEBI Large/Mid/Small classification.",
     why: "Cross-checks value from several independent angles at once — a stock can look cheap on P/E yet dear on cash-flow yield, and this is where you catch the disagreement." },
   { id: "peers", sec: "valpx", tag: "PEERS", kind: "table", wide: true,
     title: "Closest 10 peers — valuation & growth", keys: "analytics.peers {sector, self, rows[]}",
@@ -7039,10 +7039,10 @@ async function renderFundamentals() {
     const ROWS = [["pe", "P/E", "×", "pe"], ["pb", "P/B", "×", "pb"], ["ev_ebitda", "EV/EBITDA", "×", "ev_ebitda"],
       ["ev_sales", "EV/Sales", "×", "ev_sales"], ["mcap_sales", "Mcap/Sales", "×", "mcap_sales"],
       ["earnings_yield", "Earnings yield", "%", "earnings_yield"], ["fcf_yield", "FCF yield", "%", "fcf_yield"],
-      ["mcap_collected_cr", "Market cap (collected · AMFI/NSE)", "₹ cr", null],
-      ["mktcap_cr", "Market cap (derived, approx)", "₹ cr", null],
+      ["mcap_collected_cr", "Market cap", "₹ cr", null],
+      ["mktcap_cr", "Market cap (year-end shares)", "₹ cr", null],
       ["mcap_cohort", "Size cohort (AMFI)", "txt", null],
-      ["mcap_source", "Market-cap source", "txt", null]];
+      ["mcap_source", "Market cap from", "txt", null], ["price_asof", "Price date", "txt", null]];
     let h = `<table class="gauge-tbl"><thead><tr><th>Metric</th>` + syms.map((s) => `<th>${fEsc(s)}</th>`).join("") + `<th>Formula</th></tr></thead><tbody>`;
     ROWS.forEach(([k, lbl, unit, fkey]) => {
       const snaps = syms.map((s) => { const a = fAnalytics(s); return a && a.valuation && a.valuation.snapshot ? a.valuation.snapshot : {}; });
@@ -20415,7 +20415,7 @@ function _oP1(O) {
   const H = S.m1_far_cl;
   if (_oHas(H)) {
     histHTML = `<div id="oil-p1-hist" style="height:190px"></div>`;
-    const band = (C && C.CL && C.CL.carry_band) || null;
+    const band = H.carry_band || (C && C.CL && C.CL.carry_band) || null;
     setTimeout(() => _gPlot("oil-p1-hist", [{ type: "scatter", mode: "lines+markers", name: "WTI time spread",
       x: H.d, y: H.v, line: { color: "#3a5f8a", width: 1.5 }, marker: { size: 4, color: "#3a5f8a" } }], {
       yaxis: { title: "USD/bbl", gridcolor: "#e4e1d9", zeroline: true, zerolinecolor: "#bcc3cc" },
@@ -20426,7 +20426,7 @@ function _oP1(O) {
   }
   return `<div id="oil-p1" style="height:330px"></div>
     <div class="gold-sub">The live forward curves</div>${curveHTML}${curveNote}
-    ${histHTML ? `<div class="gold-sub">Time-spread history</div>${histHTML}` : ""}
+    ${histHTML ? `<div class="gold-sub">Time-spread history: WTI front month minus the contract ten months later</div>${histHTML}` : ""}
     <div class="gold-note">Read the curve first, the price second. An <b>upward-sloping</b> curve (contango) means the market will pay you to hold barrels: supply is comfortable. A <b>downward-sloping</b> one (backwardation) means buyers want barrels now and will not wait: inventories are tight. The shaded band on the history is the <b>full-carry</b> region. Storage costs roughly 0.5–1.0 USD per barrel per month, so contango deeper than that band means the storage trade pays, which is a glut confirmed by arithmetic rather than opinion. The band is scaled to the tenor actually available, not assumed. Spread history builds up from ${fEsc(P.history_from || "—")}. A forward curve cannot be rebuilt after the fact; it can only be saved from the day capture starts. ${fEsc(P.ghost_note || "")}</div>
     ${_gStamp(["spot to " + fEsc(S.wti.asof), C ? "curve as of " + fEsc((C.CL || C.BZ || {}).asof) : null])}`;
 }
