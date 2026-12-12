@@ -356,6 +356,9 @@ table.ftable tbody tr:hover { background: #f7fafc; }
 .tbl-scroll .wf-pivot td, .tbl-scroll .wf-pivot th { padding-top: 3px; padding-bottom: 3px; }
 /* §C flow-matrix caption */
 .wf-mtx-cap { font-size: 12.5px; color: #57606a; margin: 14px 0 4px; }
+.ab-pb-tbl td.name, .ab-pb-tbl thead th:first-child { position: sticky; left: 0; background: var(--panel, #fff); z-index: 1; }
+.ab-pb-tbl thead th:first-child { z-index: 4; }
+.ab-pb-tbl th.num, .ab-pb-tbl td.num { white-space: nowrap; }
 .wf-pivot tbody tr.wf-row { cursor: pointer; }
 .wf-pivot tbody tr.wf-row:hover { background: #f6f8fa; }
 .wf-pivot tbody tr.wf-row-on { background: #e8f6f3; }
@@ -20298,6 +20301,8 @@ function renderBreadth(B, wrap) {
 
        <div id="ab-deliv-host"></div>
 
+       <div id="ab-pb-host"></div>
+
        <section class="panel">
          <h2><span class="tag-sec">SECTORS</span>Per-sector breadth</h2>
          <div class="ab-ctlrow">
@@ -20402,6 +20407,7 @@ function renderBreadth(B, wrap) {
   _abDrawScreen(B);
   _abDrawGlobal(B);
   try { if (typeof lyDrawAllocDelivery === "function") lyDrawAllocDelivery(); } catch (e) { console.error("lyDrawAllocDelivery:", e); }
+  try { if (typeof lyDrawAllocPb === "function") lyDrawAllocPb(); } catch (e) { console.error("lyDrawAllocPb:", e); }
 }
 
 // Sector relative strength vs NIFTY 500: EW + FF-mcap sector TR index ÷ NIFTY 500 TR (baked rel_ew/rel_ff,
@@ -29726,7 +29732,7 @@ async function _dvMtfRender() {
  * deck.py copies them to the site as data/layers/*.json, fetched lazily here. The per-stock delivery block rides
  * inside data/quant/<SYM>.json (stock_intel.build_all). Nothing here touches analytics.py, so no parity port.
  * Hosts: #macro-layers (Macro tab, under Market Pulse), #dv-ivpcr (Derivatives), #own-amfi (Ownership & Flow),
- * #ab-deliv-host (Asset Allocator, Market Breadth), and the Quant & MI stock page.
+ * #ab-deliv-host and #ab-pb-host (Asset Allocator, Market Breadth), and the Quant & MI stock page.
  */
 const _LY = {};
 function lyFetch(name) {
@@ -29998,6 +30004,97 @@ function _lyDelivChart() {
   if (stat) stat.textContent = `Latest ${last}: ${bits.join(" · ")}` + (nLast ? ` (of ${nLast} stocks that traded)` : "") + ".";
 }
 
+// ============================================================ Asset Allocator: price to book near 10-year lows and highs
+// Data: vistas/pb_decile_report.py layer(), rebuilt by vistas/history_refresh.py whenever a month closes or accounts change (2026-12-12).
+const _LY_PB = { base: "all", side: "low" };
+const _lyPbMon = (iso) => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][parseInt(iso.slice(5, 7), 10) - 1] + " " + iso.slice(0, 4);
+const _lyPbDay = (iso) => parseInt(iso.slice(8, 10), 10) + " " + _lyPbMon(iso);
+// a share of the companies with a 10-year record -> the chosen base
+function _lyPbVal(D, arr) { return _LY_PB.base === "all" ? arr.map((v, i) => (_lyOk(v) && _lyOk(D.series.cover[i])) ? v * D.series.cover[i] / 100 : null) : arr; }
+const _lyPbBase = () => _LY_PB.base === "all" ? "India's market cap" : "the market cap of companies with a 10-year record";
+async function lyDrawAllocPb() {
+  const host = document.getElementById("ab-pb-host"); if (!host) return;
+  if (!host.dataset.built) {
+    const seg = (attr, opts, on) => `<span class="fs-lvl-seg">${opts.map(([k, l]) => `<button type="button" class="fs-lvl${k === on ? " on" : ""}" data-${attr}="${k}">${l}</button>`).join("")}</span>`;
+    host.innerHTML = `<section class="panel" id="ab-pb-panel">
+      <h2><span class="tag-sec">VALUATION</span>Companies near a 10-year low or high in price to book</h2>
+      <details><summary>How to read this panel</summary>
+        <p id="ab-pb-def"></p>
+        <p id="ab-pb-cov"></p>
+        <p class="q-note" id="ab-pb-tech"></p>
+      </details>
+      <div class="ab-ctlrow"><span class="ab-ctllbl">% of</span>${seg("pbb", [["all", "All of India's market cap"], ["rec", "Companies with a 10-year record"]], _LY_PB.base)}</div>
+      <div class="statline" id="ab-pb-stat"></div>
+      <div class="q-cap" id="ab-pb-cap-low" style="text-align:left;margin-top:12px"></div>
+      <div class="plot" id="ab-pbx-low" style="height:360px"></div>
+      <div class="q-cap" id="ab-pb-cap-high" style="text-align:left;margin-top:12px"></div>
+      <div class="plot" id="ab-pbx-high" style="height:360px"></div>
+      <div class="ab-ctlrow" style="margin-top:16px"><span class="ab-ctllbl">Tables</span>${seg("pbs", [["low", "Near a 10-year low"], ["high", "Near a 10-year high"]], _LY_PB.side)}</div>
+      <div id="ab-pb-months"></div>
+      <div id="ab-pb-names" style="margin-top:14px"></div>
+    </section>`;
+    host.dataset.built = "1";
+    host.querySelectorAll("[data-pbb]").forEach((b) => b.addEventListener("click", () => {
+      _LY_PB.base = b.dataset.pbb; host.querySelectorAll("[data-pbb]").forEach((z) => z.classList.toggle("on", z === b)); _lyPbDraw();
+    }));
+    host.querySelectorAll("[data-pbs]").forEach((b) => b.addEventListener("click", () => {
+      _LY_PB.side = b.dataset.pbs; host.querySelectorAll("[data-pbs]").forEach((z) => z.classList.toggle("on", z === b)); _lyPbTables();
+    }));
+  } else if (host.dataset.drawn) return;
+  const D = await lyFetch("pb_extremes");
+  if (!D || !D.dates || !D.dates.length) {
+    const s = document.getElementById("ab-pb-stat"); if (s) s.innerHTML = `<span class="empty-note">The price-to-book history is not in this build yet.</span>`;
+    return;
+  }
+  const meta = D.meta || {}, put = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t || ""; };
+  put("ab-pb-def", meta.definition); put("ab-pb-cov", meta.coverage); put("ab-pb-tech", meta.technical ? "Technical detail: " + meta.technical : "");
+  _lyPbDraw();
+  host.dataset.drawn = "1";
+}
+function _lyPbDraw() {
+  const D = _LY.pb_extremes; if (!D) return;
+  const S = D.series, n = D.dates.length - 1, asof = D.dates[n], tot = { low: _lyPbVal(D, S.low), high: _lyPbVal(D, S.high) };
+  const stat = document.getElementById("ab-pb-stat");
+  if (stat) stat.innerHTML = `${_lyPbDay(asof)}: <b>${_lyF(tot.low[n], 1, "%")}</b> of ${_lyPbBase()} is near a 10-year low and <b>${_lyF(tot.high[n], 1, "%")}</b> near a 10-year high. `
+    + `That is ${S.n_low[n]} and ${S.n_high[n]} of the ${Number(S.n_compared[n]).toLocaleString("en-IN")} companies with a 10-year record, which hold ${_lyF(S.cover[n], 0, "%")} of India's market cap.`;
+  const top = 10 * Math.ceil(1.04 * Math.max(...tot.low.filter(_lyOk), ...tot.high.filter(_lyOk)) / 10);
+  ["low", "high"].forEach((k) => {
+    const by = D[k + "_by_sector"] || {}, drawn = D.drawn || [], used = new Set(drawn.map((d) => d[0]));
+    const bar = (name, arr, color) => ({ type: "bar", name, x: D.dates, y: _lyPbVal(D, arr), marker: { color }, hovertemplate: "%{y:.1f}%<extra>" + _lyE(name) + "</extra>" });
+    const traces = drawn.filter(([c]) => Array.isArray(by[c])).map(([c, short, color]) => bar(short, by[c], color));
+    const rest = D.dates.map((_, i) => Object.keys(by).reduce((a, c) => used.has(c) ? a : a + (by[c][i] || 0), 0));
+    traces.push(bar("Other sectors", rest, D.other_color));
+    const m = tot[k].reduce((a, v, i) => (_lyOk(v) && (a < 0 || v > tot[k][a])) ? i : a, -1);
+    const cap = document.getElementById("ab-pb-cap-" + k);
+    if (cap) cap.textContent = `Near a 10-year ${k}: ${_lyF(tot[k][n], 1, "%")} of ${_lyPbBase()} on ${_lyPbDay(asof)}. Highest: ${_lyF(tot[k][m], 1, "%")} in ${_lyPbMon(D.dates[m])}.`;
+    vplot("ab-pbx-" + k, traces, {
+      barmode: "stack", bargap: 0.06,
+      xaxis: { type: "date", hoverformat: "%b %Y" },
+      yaxis: { range: [0, top], ticksuffix: "%", gridcolor: "#e4e1d9" },
+      legend: { orientation: "h", font: { size: 10 }, traceorder: "normal" },
+    }, { id: "ab-pbx-" + k, autoscale: false });
+  });
+  _lyPbTables();
+}
+function _lyPbTables() {
+  const D = _LY.pb_extremes; if (!D) return;
+  const k = _LY_PB.side, S = D.series, by = D[k + "_by_sector"] || {}, order = D.dates.map((_, i) => i).reverse();
+  const btns = (nm) => `<div class="td-csvrow"><button type="button" class="fs-lvl td-csv-dom" data-csv="${nm}">⬇ CSV</button> <button type="button" class="fs-lvl td-xl" title="The same rows as an Excel workbook.">⬇ Excel</button></div>`;
+  const num = (v, d, suf) => `<td class="num" data-v="${_lyOk(v) ? +Number(v).toFixed(3) : ""}">${_lyF(v, d, suf)}</td>`;
+  const row = (lbl, arr, d, suf, bold) => `<tr${bold ? ' class="frowtot"' : ""}><td class="name">${_lyE(lbl)}</td>${order.map((i) => num(arr[i], d, suf)).join("")}</tr>`;
+  const host = document.getElementById("ab-pb-months");
+  if (host) host.innerHTML = `<div class="q-cap" style="text-align:left">Near a 10-year ${k}, by sector and month (% of ${_lyPbBase()})</div>
+    <div class="td-tblwrap">${btns("price_to_book_10_year_" + k + "_by_sector")}<div class="tbl-scroll"><table class="gauge-tbl wf-pivot ab-pb-tbl"><thead><tr><th>Sector</th>${order.map((i) => `<th class="num">${_lyPbMon(D.dates[i])}</th>`).join("")}</tr></thead>
+    <tbody>${row("All sectors", _lyPbVal(D, S[k]), 1, "%", true)}${Object.keys(by).map((c) => row(c, _lyPbVal(D, by[c]), 1, "%")).join("")}
+    ${row("Companies", S["n_" + k], 0, "")}${row("Companies compared", S.n_compared, 0, "")}${row("Market cap covered", S.cover, 1, "%")}</tbody></table></div></div>`;
+  const C = (D.companies || {})[k], names = document.getElementById("ab-pb-names");
+  if (!names || !C) return;
+  names.innerHTML = `<div class="q-cap" style="text-align:left">The ${C.name.length} companies near a 10-year ${k} on ${_lyPbDay(D.dates[D.dates.length - 1])}, largest first</div>
+    <div class="td-tblwrap">${btns("companies_near_10_year_" + k + "_price_to_book")}<div class="tbl-scroll"><table class="gauge-tbl wf-pivot"><thead><tr><th>Company</th><th>NSE symbol</th><th>Sector</th>
+      <th class="num">Market cap ₹ cr</th><th class="num">P/B</th><th class="num" title="The share of the company's previous ten years of month-ends that had a lower price to book. 3% means it was cheaper in only 3 months of every 100.">Past months lower</th><th class="num" title="The accounts year of the net worth used.">Net worth year</th></tr></thead>
+    <tbody>${C.name.map((nm, i) => `<tr><td class="name">${_lyE(nm)}</td><td>${_lyE(C.symbol[i])}</td><td>${_lyE(C.sector[i])}</td><td class="num" data-v="${C.mcap_cr[i]}">${Number(C.mcap_cr[i]).toLocaleString("en-IN")}</td>${num(C.pb[i], 2, "")}${num(C.pct_prev[i], 1, "%")}<td class="num">FY${C.fy[i]}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
 // ============================================================ Quant & MI stock page: delivery % trend
 function lyStockDeliveryHTML(q) {
   const D = q && q.delivery;
@@ -30042,7 +30139,7 @@ function lyRenderMacro() {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { lyDrawIv, lyDrawAmfi, lyDrawAllocDelivery, lyStockDeliveryHTML, lyStockDeliveryDraw, lyRenderMacro, _lyPctile, _lyNextMonth };
+  module.exports = { lyDrawIv, lyDrawAmfi, lyDrawAllocDelivery, lyDrawAllocPb, lyStockDeliveryHTML, lyStockDeliveryDraw, lyRenderMacro, _lyPctile, _lyNextMonth };
 }
 </script>
 </body>

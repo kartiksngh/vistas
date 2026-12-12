@@ -15615,6 +15615,8 @@ function renderBreadth(B, wrap) {
 
        <div id="ab-deliv-host"></div>
 
+       <div id="ab-pb-host"></div>
+
        <section class="panel">
          <h2><span class="tag-sec">SECTORS</span>Per-sector breadth</h2>
          <div class="ab-ctlrow">
@@ -15719,6 +15721,7 @@ function renderBreadth(B, wrap) {
   _abDrawScreen(B);
   _abDrawGlobal(B);
   try { if (typeof lyDrawAllocDelivery === "function") lyDrawAllocDelivery(); } catch (e) { console.error("lyDrawAllocDelivery:", e); }
+  try { if (typeof lyDrawAllocPb === "function") lyDrawAllocPb(); } catch (e) { console.error("lyDrawAllocPb:", e); }
 }
 
 // Sector relative strength vs NIFTY 500: EW + FF-mcap sector TR index ÷ NIFTY 500 TR (baked rel_ew/rel_ff,
