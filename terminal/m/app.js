@@ -9264,9 +9264,12 @@ async function _abMerged(amc) {
   }
   if (!N || !parts.length) { _abMergeCache[key] = null; return null; }
   const book = new Array(N).fill(0), byId = {};
+  let conf = null;                                    // V51: value from fund-months the two vendors disagree on
   parts.forEach((P) => {
     const off = Math.max(0, months.indexOf((P.months || [])[0] || months[0]));
     (P.book || []).forEach((v, j) => { const a = off + j; if (a >= 0 && a < N) book[a] += (v || 0); });
+    const cb = (P.meta || {}).conflict_by_month;
+    if (cb) { conf = conf || new Array(N).fill(0); cb.forEach((v, j) => { const a = off + j; if (a >= 0 && a < N) conf[a] += (v || 0); }); }
     (P.rows || []).forEach((r) => {
       let o = byId[r.id];
       if (!o) o = byId[r.id] = { id: r.id, n: r.n, s: r.s, sec: r.sec || "", ix: r.ix || "", ixall: _abIxNames(r.ixs), cap: _abCapLbl(r.cb), capm: r.cbm || "", i0: 0, mv: new Array(N).fill(0), tc: new Array(N).fill(0), q: new Array(N).fill(0), flag: null };
@@ -9287,7 +9290,8 @@ async function _abMerged(amc) {
     });
   });
   const rows = Object.keys(byId).map((k) => byId[k]);
-  const meta = Object.assign({}, (parts[0] || {}).meta || {}, { n_stocks: rows.length, buckets: inc.slice() });
+  const meta = Object.assign({}, (parts[0] || {}).meta || {}, { n_stocks: rows.length, buckets: inc.slice(),
+                                                               conflict_by_month: conf });
   const M = { amc: amc, slug: (parts[0] || {}).slug || "", months: months.slice(), latest: B.latest || months[N - 1],
               book: book, rows: rows, meta: meta };
   _abMergeCache[key] = M;
@@ -10087,6 +10091,16 @@ function _abCoverGaps(P, P2) {
     const c = _abCover(Q, Q.months.length - 1);
     return (c !== null && c < 0.995) ? { nm: _abcName(Q), gap: 100 * (1 - c) } : null;
   }).filter(Boolean);
+}
+// ★ VENDOR CONFLICT (V51, 2026-12-13). The holdings come from two vendors; where MFI360 and Capitaline disagree by more
+// than 5 percentage points on the holdings both list for a fund-month, the book uses MFI360's rows. The share of this
+// month's book that comes from such fund-months is said in words when it is at least 0.05%, so a reader knows how much
+// rests on a disputed disclosure. Nothing is said for a file built before the figure existed.
+function _abConflictNote(P) {
+  const cb = ((P && P.meta) || {}).conflict_by_month; if (!cb) return "";
+  const j = (P.months || []).length - 1, b = ((P.book || [])[j]) || 0, c = cb[j] || 0;
+  if (!(b > 0) || c / b < 0.0005) return "";
+  return ` · <b>₹${Math.round(c).toLocaleString()} cr</b> (${(100 * c / b).toFixed(2)}%) of this month's book comes from fund disclosures on which the two data vendors disagree by more than 5 percentage points; the book uses MFI360's figures`;
 }
 function _abCoverNote(P, P2, unit) {
   const g = _abCoverGaps(P, P2); if (!g.length) return "";
@@ -11151,6 +11165,7 @@ function _abPaint(P, P2, keepScroll) {
           + (A.src[P.months.length - 1] === "today" ? " (the newest month uses today's weights, as no index fund has disclosed it yet)" : "");
       })() : "")
     + _abCoverNote(P, P2, unit)
+    + _abConflictNote(P)
     + _abSortText(cols);
   if ($("ab-grp")) $("ab-grp").onchange = (e) => { AB.grp = e.target.value; _abPaint(P, P2, true); const again = $("ab-grp"); if (again) again.focus(); };   // the select is rebuilt: give it focus back so arrow keys keep working
   if ($("ab-s2x")) $("ab-s2x").onclick = (e) => { e.preventDefault(); AB.sort2 = null; _abPaint(P, P2); };
