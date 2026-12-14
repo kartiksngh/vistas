@@ -3819,7 +3819,10 @@ async function screenHistory(sym) {
   if (!sym) return null;
   if (Object.prototype.hasOwnProperty.call(SCREEN_HIST_CACHE, sym)) return SCREEN_HIST_CACHE[sym];
   let h = null;
-  try { h = await fetchJSON("data/revisions/history/" + encodeURIComponent(sym) + ".json"); } catch (e) { h = null; }
+  // lazyURL, like every other per-symbol file: the file is named quote(sym) ("M%26M.json"), and a single
+  // encodeURIComponent asked for "M%26M.json", which the server decodes to "M&M.json" and answers 404 (live check
+  // 14 Dec 2026: M&M, M&MFIN, J&KBANK and 6 more had no revision history on the Screen tab)
+  try { h = await fetchJSON("data/revisions/history/" + lazyURL(sym) + ".json"); } catch (e) { h = null; }
   SCREEN_HIST_CACHE[sym] = h;
   return h;
 }
@@ -18048,9 +18051,18 @@ function _lBookState(B) {
   if (LIQ_BOOK.per[k] === undefined || P.indexOf(LIQ_BOOK.per[k]) < 0) LIQ_BOOK.per[k] = B.default_period || P[P.length - 1];
   if (LIQ_BOOK.win[k] === undefined) LIQ_BOOK.win[k] = 12;
   if (LIQ_BOOK.view[k] === undefined) LIQ_BOOK.view[k] = "each";
-  const i = P.indexOf(LIQ_BOOK.per[k]), j = _lBookBack(B, i, LIQ_BOOK.win[k]);
+  const i = P.indexOf(LIQ_BOOK.per[k]);
+  let win = LIQ_BOOK.win[k], j = _lBookBack(B, i, win);
+  // a book younger than the chosen window (Turkey's listed shares from abroad starts Q4 2025, so a year back has no
+  // period) compares over the longest window it does hold; with none at all j stays -1 and the head and exports say so.
+  // Until 2026-12-14 j stayed -1: the head read "Since — the total rose by 0", the Excel export threw on the missing
+  // period, and the evening refresh's browser check failed on that book every night from 4 Nov
+  if (j < 0) {
+    const ok = _lBookWins(B).map(([n]) => n).filter((n) => _lBookExact(B, i, _lBookBack(B, i, n), n));
+    if (ok.length) { win = ok[ok.length - 1]; j = _lBookBack(B, i, win); }
+  }
   const views = _lBookViews(B);
-  return { i, j, view: views && views.some(([v]) => v === LIQ_BOOK.view[k]) ? LIQ_BOOK.view[k] : "each", kinds: LIQ_BOOK.kinds[k] || null, picks: LIQ_BOOK.picks[k] || null };
+  return { i, j, win, view: views && views.some(([v]) => v === LIQ_BOOK.view[k]) ? LIQ_BOOK.view[k] : "each", kinds: LIQ_BOOK.kinds[k] || null, picks: LIQ_BOOK.picks[k] || null };
 }
 // every line of the snapshot in its order: holder rows (filtered), then the selection sum, the gap, subtotals, total
 function _lBookSnapshot(B) {
@@ -18166,7 +18178,7 @@ function _lBookControls(B) {
   const ctl = $("lbook-controls"), st = _lBookState(B), k = B.key, P = B.periods;
   const per = `<select id="lbook-per" style="padding:3px 6px">` + P.map((d, x) => x).reverse()
     .map((x) => `<option value="${P[x]}"${x === st.i ? " selected" : ""}>${fEsc(_lPer(B, P[x]))}</option>`).join("") + `</select>`;
-  const wins = _lBookWins(B).map(([n, t]) => `<button class="liq-who-btn lbook-win${n === LIQ_BOOK.win[k] ? " on" : ""}" data-n="${n}"${!_lBookExact(B, st.i, _lBookBack(B, st.i, n), n) ? " disabled" : ""}>${fEsc(t)}</button>`).join("");
+  const wins = _lBookWins(B).map(([n, t]) => `<button class="liq-who-btn lbook-win${n === st.win ? " on" : ""}" data-n="${n}"${!_lBookExact(B, st.i, _lBookBack(B, st.i, n), n) ? " disabled" : ""}>${fEsc(t)}</button>`).join("");
   const views = _lBookViews(B);
   const view = views ? `<label>Show ` + views.map(([v, t]) => `<button class="liq-who-btn lbook-view${st.view === v ? " on" : ""}" data-v="${v}">${fEsc(t)}</button>`).join("") + `</label>` : "";
   const holders = B.rows.filter((r) => r.role === "holder");
@@ -18279,15 +18291,16 @@ function _lBookSeries(B) {
 
 function _lBookExport(B, how) {
   if (how === "hist-xlsx" || how === "hist-csv" || how === "long-csv") return _lBookHistExport(B, how);
-  const S = _lBookSnapshot(B), st = S.st, stamp = B.periods[st.i].slice(0, (B.freq === "Q" || B.freq === "A") ? 10 : 7);
+  const S = _lBookSnapshot(B), st = S.st, cut = (B.freq === "Q" || B.freq === "A") ? 10 : 7, stamp = B.periods[st.i].slice(0, cut);
   const filt = [st.kinds ? "kinds: " + [...st.kinds].join(", ") : "", st.picks ? st.picks.size + " rows picked" : ""].filter(Boolean).join("; ") || "no filter";
-  const about = `${B.title}. ${_lPer(B, B.periods[st.i])} compared with ${_lPer(B, B.periods[st.j])}. Filter: ${filt}. Source: ${B.source}.`;
+  const thenP = st.j >= 0 ? B.periods[st.j] : null;
+  const about = `${B.title}. ${_lPer(B, B.periods[st.i])} ${thenP ? "compared with " + _lPer(B, thenP) : "(the book has no earlier period to compare with)"}. Filter: ${filt}. Source: ${B.source}.`;
   if (how.startsWith("snap")) {
     const cols = _lBookCols(B, st);
     const hdr = cols.map((c) => c.h + (c.u ? " (" + c.u + ")" : "")).concat(["Row type", "Code"]);
     const rows = S.hold.concat(S.foot).map((o) => cols.map((c) => c.s ? (o[c.k] == null ? "" : o[c.k]) : (_lOk(o[c.k]) ? Math.round(o[c.k] * 1e4) / 1e4 : null))
       .concat([o.role, o.code || ""]));
-    const name = "ownership_book_" + B.key + "_" + stamp + "_vs_" + B.periods[st.j].slice(0, (B.freq === "Q" || B.freq === "A") ? 10 : 7);
+    const name = "ownership_book_" + B.key + "_" + stamp + (thenP ? "_vs_" + thenP.slice(0, cut) : "");
     const titles = cols.map((c) => c.def || "").concat(["holder, gap, subtotal, total or your selection", "the source's own code for the row"]);
     return how === "snap-xlsx" ? exportXLSX(name, hdr, rows, { note: about, source: "Global Liquidity, ownership book", titles }) : exportCSV(name + ".csv", hdr, rows);
   }
@@ -18315,9 +18328,11 @@ function _lBookHead(B, S) {
   const top = S.hold[0], tot = S.foot.find((o) => o.role === "total");
   let head = "";
   if (top && tot) head = `In ${fEsc(pn)} the largest ${B.top_word || "holder"} ${S.st.kinds || S.st.picks ? "among the rows shown " : ""}is <b>${fEsc(_lCtry(top.name, true))}</b> with <b>${amt(top.now)}</b>, `
-    + `${_lN(top.shareNow, 1)}% of ${amt(tot.now)}. Since ${fEsc(pt)} the total ${_lOk(tot.chg) && tot.chg < 0 ? "fell" : "rose"} by ${amt(Math.abs(tot.chg || 0))}`
-    + (_lOk(tot.net) && B.family === "owner_type" ? `, of which ${amtS(tot.net)} was net new issuance` : "")
-    + (_lOk(tot.net) && B.family !== "owner_type" ? `, of which ${amtS(tot.net)} was net buying` : "") + ".";
+    + `${_lN(top.shareNow, 1)}% of ${amt(tot.now)}.`
+    + (!_lOk(tot.chg) ? (st.j < 0 ? " The book has no earlier period to compare with." : "")
+      : ` Since ${fEsc(pt)} the total ${tot.chg < 0 ? "fell" : "rose"} by ${amt(Math.abs(tot.chg))}`
+        + (_lOk(tot.net) && B.family === "owner_type" ? `, of which ${amtS(tot.net)} was net new issuance` : "")
+        + (_lOk(tot.net) && B.family !== "owner_type" ? `, of which ${amtS(tot.net)} was net buying` : "") + ".");
   const sel = S.foot.find((o) => o.role === "selected");
   if (sel && _lOk(sel.now)) head += ` The rows you picked hold ${amt(sel.now)} (${_lN(sel.shareNow, 1)}%)`
     + (_lOk(sel.chg) ? `, ${amtS(sel.chg)} since ${fEsc(pt)}` : "") + (_lOk(sel.net) ? `, of which ${amtS(sel.net)} net bought` : "") + ".";
