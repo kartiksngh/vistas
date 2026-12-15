@@ -1,6 +1,6 @@
 {
- "written_at": "2026-12-15T02:43:06",
- "summary": "[freshness] 55 tabs audited - 54 OK, 1 STALE, 0 MISSING, 0 FUTURE-DATED",
+ "written_at": "2026-12-15T20:04:33",
+ "summary": "[freshness] 57 tabs audited - 56 OK, 1 STALE, 0 MISSING, 0 FUTURE-DATED",
  "tabs": {
   "allocator/market-dashboard": {
    "artifact": "data/dashboard.json meta.asof",
@@ -92,24 +92,24 @@
   },
   "quant/arm (StarMine)": {
    "artifact": "arm_repo/compiled/arm_india_meta.json date_max",
-   "asof": "2026-12-11",
-   "age_days": 4,
+   "asof": "2026-12-14",
+   "age_days": 1,
    "allow_days": 5,
    "why_allowance": "daily StarMine ARM top-up; VPN-gated, weekend+holiday allowance",
    "verdict": "OK"
   },
   "revisions (Earnings Revisions tab)": {
    "artifact": "data/revisions/_snapshot.json meta.asof",
-   "asof": "2026-12-11",
-   "age_days": 4,
+   "asof": "2026-12-14",
+   "age_days": 1,
    "allow_days": 5,
    "why_allowance": "daily off the compiled ARM cache; VPN-gated weekend allowance",
    "verdict": "OK"
   },
   "revisions history (per-stock ARM charts)": {
    "artifact": "data/revisions/history/_manifest.json asof",
-   "asof": "2026-12-11",
-   "age_days": 4,
+   "asof": "2026-12-14",
+   "age_days": 1,
    "allow_days": 5,
    "why_allowance": "daily with the revisions bake, off the compiled ARM cache; VPN-gated weekend allowance",
    "verdict": "OK"
@@ -300,8 +300,8 @@
   },
   "polymarket/odds": {
    "artifact": "data/polymarket/meta.json asof_date",
-   "asof": "2026-12-14",
-   "age_days": 1,
+   "asof": "2026-12-15",
+   "age_days": 0,
    "allow_days": 2,
    "why_allowance": "nightly Polymarket feed (snapshots every run); stale after 48 hours",
    "verdict": "OK"
@@ -432,6 +432,22 @@
    "age_days": 15,
    "allow_days": 55,
    "why_allowance": "monthly holdings, rebuilt weekly",
+   "verdict": "OK"
+  },
+  "foreign shares held by funds (rupee prices)": {
+   "artifact": "data/world/foreign_stock_tr.parquet Date",
+   "asof": "2026-12-14",
+   "age_days": 1,
+   "allow_days": 5,
+   "why_allowance": "daily Yahoo closes; weekend + holiday allowance",
+   "verdict": "OK"
+  },
+  "fund NAVs to four decimals (AMFI)": {
+   "artifact": "data/_amfi_nav4/<from>_<to>.parquet date",
+   "asof": "2026-12-14",
+   "age_days": 1,
+   "allow_days": 6,
+   "why_allowance": "daily AMFI NAV report; weekend + slack",
    "verdict": "OK"
   },
   "market layers (delivery, volatility and flow panels)": {

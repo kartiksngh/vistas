@@ -6570,6 +6570,9 @@ function fyLabel(y) { return String(y).replace("Mar ", "FY"); }
 function fCagr(vals) { const v = (vals || []).filter((x) => x !== null && x > 0); if (v.length < 2) return null; return (Math.pow(v[v.length - 1] / v[0], 1 / (v.length - 1)) - 1) * 100; }
 function cagrLast(vals, years) { const v = (vals || []).filter((x) => x !== null && x > 0); if (v.length < 2) return null; const n = Math.min(years, v.length - 1); return (Math.pow(v[v.length - 1] / v[v.length - 1 - n], 1 / n) - 1) * 100; }
 function lastNonNull(arr) { if (!arr) return null; for (let i = arr.length - 1; i >= 0; i--) if (arr[i] !== null && arr[i] !== undefined) return arr[i]; return null; }
+// The newest value of a ratio series, or null when the build marked it no_base: its base (net worth, sales, profit) is
+// zero or negative in the newest year, so the older years it still holds are not "now" (2026-12-15).
+function lastOf(o) { return !o || o.no_base ? null : lastNonNull(o.values); }
 // ---- price tiles (2026-11-16). The build puts px.stats {asof, last, lo52, hi52, chg1y_pct, source} on each price
 // block, worked out on DAILY closes. A block without stats falls back to a 365-day date window over its points --
 // never to "the last 52 points": the points are thinned, and 52 of them spanned three to four years (PIIND's
@@ -7218,7 +7221,7 @@ async function renderFundamentals() {
     if (na) setTbl("margins", naBadge(na)); else setTbl("margins", "");
     if (!traces.length) { note("margins", na ? na : "No margin data."); return; }
     draw("margins", traces, { yaxis: { title: "%", gridcolor: "#e4e1d9" }, xaxis: { gridcolor: "#e4e1d9" } });
-    setStat("margins", syms.map((s) => { const a = fAnalytics(s); const m = a && a.margins && (bank ? a.margins["Financing margin"] : a.margins.OPM); return m ? `${s}: ${bank ? "Fin. margin" : "OPM"} ${num(lastNonNull(m.values), 1)}%` : ""; }).filter(Boolean).join("   ·   "));
+    setStat("margins", syms.map((s) => { const a = fAnalytics(s); const m = a && a.margins && (bank ? a.margins["Financing margin"] : a.margins.OPM); return m ? `${s}: ${bank ? "Fin. margin" : "OPM"} ${num(lastOf(m), 1)}%` : ""; }).filter(Boolean).join("   ·   "));
   };
 
   // ============================================================ Module B: ROCE/ROE/ROA + op leverage
@@ -7308,7 +7311,7 @@ async function renderFundamentals() {
     const { traces } = metricTraces("earnq", defs, {});
     if (!traces.length) { note("earnq", "No quality data."); return; }
     draw("earnq", traces, { yaxis: { title: "× / %", gridcolor: "#e4e1d9" }, xaxis: { gridcolor: "#e4e1d9" } });
-    setStat("earnq", syms.map((s) => { const a = fAnalytics(s); const o = a && a.cashflow && a.cashflow["CFO/PAT"]; return o ? `${s}: CFO/PAT ${num(lastNonNull(o.values), 2)}×` : ""; }).filter(Boolean).join("   ·   "));
+    setStat("earnq", syms.map((s) => { const a = fAnalytics(s); const o = a && a.cashflow && a.cashflow["CFO/PAT"]; return o ? `${s}: CFO/PAT ${num(lastOf(o), 2)}×` : ""; }).filter(Boolean).join("   ·   "));
   };
 
   // ============================================================ Module E: balance sheet
@@ -7319,7 +7322,7 @@ async function renderFundamentals() {
     const { traces } = metricTraces("balance", defs, {});
     if (!traces.length) { note("balance", "No balance-sheet data."); return; }
     draw("balance", traces, { yaxis: { title: "₹ cr", gridcolor: "#e4e1d9" }, xaxis: { gridcolor: "#e4e1d9" } });
-    setStat("balance", syms.map((s) => { const a = fAnalytics(s); const d = a && a.balance && a.balance["D/E"]; return d && !fNa(d) ? `${s}: D/E ${num(lastNonNull(d.values), 2)}×` : ""; }).filter(Boolean).join("   ·   "));
+    setStat("balance", syms.map((s) => { const a = fAnalytics(s); const d = a && a.balance && a.balance["D/E"]; return d && !fNa(d) ? `${s}: D/E ${num(lastOf(d), 2)}×` : ""; }).filter(Boolean).join("   ·   "));
   };
 
   // ============================================================ Module E: leverage (bank-nulled metrics greyed)
@@ -7354,10 +7357,11 @@ async function renderFundamentals() {
     });
     // composite row spelled out as the explicit mean of the scored components (NO black box)
     const scored = comps.filter((c) => c.score !== null && c.score !== undefined);
-    const avg = scored.length ? (scored.reduce((s, c) => s + c.score, 0) / scored.length) : null;
-    h += `<tr class="frowtot"><td class="name">Composite</td><td colspan="2">the plain average of the ${scored.length} scored components above: (${scored.map((c) => Math.round(c.score)).join(" + ")}) / ${scored.length}</td><td colspan="2"><b>${avg === null ? "—" : avg.toFixed(1)}</b> / 100${(q.score !== null && q.score !== undefined) ? ` <span class="namuted">(engine value: ${q.score})</span>` : ""}</td></tr>`;
+    const avg = (2 * scored.length >= comps.length) ? (scored.reduce((s, c) => s + c.score, 0) / scored.length) : null;   // one or two parts are not a score
+    h += `<tr class="frowtot"><td class="name">Composite</td><td colspan="2">${avg === null ? `not shown: only ${scored.length} of the ${comps.length} components could be worked out`
+      : `the plain average of the ${scored.length} scored components above: (${scored.map((c) => Math.round(c.score)).join(" + ")}) / ${scored.length}`}</td><td colspan="2"><b>${avg === null ? "—" : avg.toFixed(1)}</b> / 100${(q.score !== null && q.score !== undefined) ? ` <span class="namuted">(engine value: ${q.score})</span>` : ""}</td></tr>`;
     h += `</tbody></table><p class="fnote" style="margin-top:6px">${fEsc(q.method || "")}</p>`;
-    if (multi) { const a2 = fAnalytics(syms[1]); if (a2 && a2.quality) h += `<p class="fnote" style="margin-top:4px">${fEsc(syms[1])} composite: <b>${a2.quality.score}</b>/100 (open ${fEsc(syms[1])} alone to see its full decomposition).</p>`; }
+    if (multi) { const a2 = fAnalytics(syms[1]); if (a2 && a2.quality) h += `<p class="fnote" style="margin-top:4px">${fEsc(syms[1])} composite: <b>${a2.quality.score === null || a2.quality.score === undefined ? "not shown, too few components" : a2.quality.score + "/100"}</b> (open ${fEsc(syms[1])} alone to see its full decomposition).</p>`; }
     setTbl("quality", h);
   };
 
@@ -7389,14 +7393,15 @@ async function renderFundamentals() {
     // null-safe "x%" / "x×" formatters (a bare `null*100` would print "0.0%", a silent error)
     const pStr = (x, d) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : x.toFixed(d === undefined ? 1 : d) + "%";
     const rocOrRoe = (mg.ROCE && mg.ROCE.values) || (mg.ROE && mg.ROE.values);
+    const ccPart = ((a.quality || {}).components || []).find((c) => c.label.startsWith("Cash conversion")), cashConv = ccPart ? ccPart.value : null;   // the scorecard's median: a loss year counts as the worst
     const salesYoyLast = (gr.Sales && gr.Sales.yoy) ? lastNonNull(gr.Sales.yoy.values) : null;
     const AX = [
       ["Value", "Earnings yield " + fVal(snap.earnings_yield, "%") + "; P/E " + num(v.pe_now, 1) + "× vs median " + num(v.median_pe, 1) + "×", cheap, "Cheapness percentile = 1 − the P/E percentile in its own history. Higher means cheaper than its own past."],
-      ["Quality", "Median ROCE/ROE " + pStr(med(rocOrRoe)) + "; CFO/PAT " + num(med(cf["CFO/PAT"] && cf["CFO/PAT"].values), 2) + "×", med(rocOrRoe), "Profitability, cash conversion and stability, each shown as a raw value (see the Quality scorecard)."],
-      ["Profitability", "ROCE " + pStr(lastNonNull(mg.ROCE && mg.ROCE.values)) + "; ROE " + pStr(lastNonNull(mg.ROE && mg.ROE.values)) + "; ROA " + pStr(lastNonNull(mg.ROA && mg.ROA.values)), gaugeP("ROCE/ROE"), "Where ROCE/ROE sits in its own history (the cycle gauge). The DuPont panels show what is driving it."],
-      ["Investment", "Accrual ratio " + pStr(lastNonNull(cf["Accrual ratio"] && cf["Accrual ratio"].values)) + "; capex/sales " + pStr(lastNonNull(cf["Capex/Sales"] && cf["Capex/Sales"].values)), null, "Conservative firms (low asset growth, capex and accruals) are the side that has historically won. A percentile needs a peer panel, which this bundle does not have."],
+      ["Quality", "Median ROCE/ROE " + pStr(med(rocOrRoe)) + "; CFO/PAT " + num(cashConv, 2) + "×", med(rocOrRoe), "Profitability, cash conversion and stability, each shown as a raw value (see the Quality scorecard)."],
+      ["Profitability", "ROCE " + pStr(lastOf(mg.ROCE)) + "; ROE " + pStr(lastOf(mg.ROE)) + "; ROA " + pStr(lastOf(mg.ROA)), gaugeP("ROCE/ROE"), "Where ROCE/ROE sits in its own history (the cycle gauge). The DuPont panels show what is driving it."],
+      ["Investment", "Accrual ratio " + pStr(lastOf(cf["Accrual ratio"])) + "; capex/sales " + pStr(lastOf(cf["Capex/Sales"])), null, "Conservative firms (low asset growth, capex and accruals) are the side that has historically won. A percentile needs a peer panel, which this bundle does not have."],
       ["Momentum", "Sales YoY " + pStr(salesYoyLast === null ? null : salesYoyLast * 100) + "; EPS 5y CAGR " + pStr(cagr5pct("EPS")), gaugeP("Sales growth (YoY)"), "This is earnings momentum. Price momentum would need the daily price and a benchmark to measure against, which are not joined here."],
-      ["Low-risk", "Debt/equity " + num(lastNonNull(a.balance && a.balance["D/E"] && a.balance["D/E"].values), 2) + "×, plus margin stability (see Quality)", null, "Standalone risk only: earnings stability and leverage. A true market beta needs the index panel, which is not joined here."],
+      ["Low-risk", "Debt/equity " + num(lastOf(a.balance && a.balance["D/E"]), 2) + "×, plus margin stability (see Quality)", null, "Standalone risk only: earnings stability and leverage. A true market beta needs the index panel, which is not joined here."],
     ];
     let h = `<table class="gauge-tbl"><thead><tr><th>Axis</th><th>This company (level)</th><th style="min-width:150px">Percentile in its own history</th><th>What it says</th></tr></thead><tbody>`;
     AX.forEach(([axis, level, pctl, read]) => {
@@ -7433,7 +7438,7 @@ async function renderFundamentals() {
     const roeImp = (r) => (pb !== null && pb !== undefined && gsust !== null) ? (r + pb * (r - gsust)) : null;
     // J3 ROE − earnings-yield gap (WACC-free)
     const ey = snap.earnings_yield;        // % units
-    const roeLast = lastNonNull(roeHist);  // %
+    const roeLast = lastOf(mg.ROE);  // % (none when net worth is below zero today)
     const gap = (roeLast !== null && ey !== null && ey !== undefined) ? (roeLast - ey) : null;
     // J4 implied premium years = ln(P/E ÷ median) ÷ ln(1+g_hist)
     const years = (pe && medpe && epsCagr !== null && (1 + epsCagr) > 0 && epsCagr !== 0) ? Math.log(pe / medpe) / Math.log(1 + epsCagr) : null;
@@ -7485,7 +7490,8 @@ function renderFundTable(syms) {
     if (syms.length > 1) h += `<div class="ftco">${sym}</div>`;
     if (!rows.length) { h += `<div class='empty-note'>No ${sec.replace("_", " ")} data for ${sym}.</div>`; return; }
     const cols = Object.keys(rows[0]);
-    h += "<table class='ftable'><thead><tr>" + cols.map((c, i) => `<th${i ? " class='r'" : ""}>${c === "Unnamed: 0" ? "" : c}</th>`).join("") + "</tr></thead><tbody>";
+    const own = (st.standalone_years && st.standalone_years[sec]) || [];   // years of the company alone inside the group's table
+    h += "<table class='ftable'><thead><tr>" + cols.map((c, i) => `<th${i ? " class='r'" : ""}>${c === "Unnamed: 0" ? "" : c + (own.indexOf(c) >= 0 ? " (S)" : "")}</th>`).join("") + "</tr></thead><tbody>";
     rows.forEach((r) => {
       const kids = sched[fundSchedKey(r[cols[0]])];
       if (kids && kids.length) {
@@ -7507,6 +7513,7 @@ function renderFundTable(syms) {
       }
     });
     h += "</tbody></table>";
+    if (own.length) h += "<div class='empty-note'>(S): the company's own accounts, without its subsidiaries. There are no group accounts on Screener for those periods.</div>";
   });
   el.innerHTML = h;
 }
