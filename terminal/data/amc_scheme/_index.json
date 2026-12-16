@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T06:10:50",
+ "built": "2026-12-17T02:01:53",
  "months": 125,
  "last_month": "2026-11",
  "stocks": 1658,
@@ -8,5 +8,5 @@
  "keep_cr": 0.1,
  "stock_bytes": 124322958,
  "books_bytes": 688835,
- "seconds": 760
+ "seconds": 699
 }
