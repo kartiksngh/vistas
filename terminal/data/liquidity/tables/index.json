@@ -162,10 +162,10 @@
  },
  "central_banks": {
   "title": "Central bank balance sheets and exchange rates, every observation",
-  "rows": 25217,
+  "rows": 25228,
   "first": "1971-01-04",
-  "last": "2026-12-09",
-  "bytes": 1672343
+  "last": "2026-12-11",
+  "bytes": 1673037
  },
  "us_net_liquidity": {
   "title": "US net liquidity and its three parts, every week",
@@ -981,10 +981,10 @@
  },
  "fed_reverse_repo_lenders": {
   "title": "Every business day of cash lent to the Federal Reserve overnight, in total and by kind of lender",
-  "rows": 6053,
+  "rows": 6054,
   "first": "2022-01-03",
-  "last": "2026-12-11",
-  "bytes": 455695
+  "last": "2026-12-14",
+  "bytes": 455774
  },
  "money__AUS": {
   "title": "Every month of broad and narrow money for Australia, in its own currency",
@@ -2248,45 +2248,45 @@
  },
  "money_sources__ARG": {
   "title": "Every line of the IMF depository corporations survey for Argentina, every period, in its own currency",
-  "rows": 916,
-  "first": "2010-03-31",
-  "last": "2026-03-31",
-  "bytes": 113858
+  "rows": 3808,
+  "first": "2010-01-31",
+  "last": "2026-08-31",
+  "bytes": 470324
  },
  "money_sources__AUS": {
   "title": "Every line of the IMF depository corporations survey for Australia, every period, in its own currency",
-  "rows": 7057,
+  "rows": 7107,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 868040
+  "last": "2026-10-31",
+  "bytes": 873712
  },
  "money_sources__BGD": {
   "title": "Every line of the IMF depository corporations survey for Bangladesh, every period, in its own currency",
-  "rows": 7080,
+  "rows": 7083,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 863730
+  "last": "2026-09-30",
+  "bytes": 864072
  },
  "money_sources__BRA": {
   "title": "Every line of the IMF depository corporations survey for Brazil, every period, in its own currency",
-  "rows": 7080,
+  "rows": 7152,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 851643
+  "last": "2026-09-30",
+  "bytes": 860323
  },
  "money_sources__CHE": {
   "title": "Every line of the IMF depository corporations survey for Switzerland, every period, in its own currency",
-  "rows": 3048,
+  "rows": 3144,
   "first": "2015-11-30",
-  "last": "2026-05-31",
-  "bytes": 380375
+  "last": "2026-09-30",
+  "bytes": 392466
  },
  "money_sources__EGY": {
   "title": "Every line of the IMF depository corporations survey for Egypt, every period, in its own currency",
-  "rows": 7008,
+  "rows": 7176,
   "first": "2001-12-31",
-  "last": "2026-03-31",
-  "bytes": 828639
+  "last": "2026-10-31",
+  "bytes": 848684
  },
  "money_sources__G163": {
   "title": "Every line of the IMF depository corporations survey for Euro area, every period, in its own currency",
@@ -2297,31 +2297,31 @@
  },
  "money_sources__HKG": {
   "title": "Every line of the IMF depository corporations survey for Hong Kong, every period, in its own currency",
-  "rows": 2736,
+  "rows": 2739,
   "first": "2016-12-31",
-  "last": "2026-05-31",
-  "bytes": 336935
+  "last": "2026-08-31",
+  "bytes": 337277
  },
  "money_sources__IDN": {
   "title": "Every line of the IMF depository corporations survey for Indonesia, every period, in its own currency",
-  "rows": 7057,
+  "rows": 7106,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 887410
+  "last": "2026-09-30",
+  "bytes": 893604
  },
  "money_sources__IND": {
   "title": "Every line of the IMF depository corporations survey for India, every period, in its own currency",
-  "rows": 2832,
+  "rows": 2880,
   "first": "2016-10-31",
-  "last": "2026-07-31",
-  "bytes": 339954
+  "last": "2026-09-30",
+  "bytes": 344815
  },
  "money_sources__JPN": {
   "title": "Every line of the IMF depository corporations survey for Japan, every period, in its own currency",
-  "rows": 7056,
+  "rows": 7128,
   "first": "2001-12-31",
-  "last": "2026-05-31",
-  "bytes": 827660
+  "last": "2026-08-31",
+  "bytes": 836076
  },
  "money_sources__KOR": {
   "title": "Every line of the IMF depository corporations survey for South Korea, every period, in its own currency",
@@ -2332,17 +2332,17 @@
  },
  "money_sources__MEX": {
   "title": "Every line of the IMF depository corporations survey for Mexico, every period, in its own currency",
-  "rows": 7080,
+  "rows": 7152,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 850144
+  "last": "2026-09-30",
+  "bytes": 858821
  },
  "money_sources__MYS": {
   "title": "Every line of the IMF depository corporations survey for Malaysia, every period, in its own currency",
-  "rows": 7081,
+  "rows": 7176,
   "first": "2001-12-31",
-  "last": "2026-07-31",
-  "bytes": 860323
+  "last": "2026-10-31",
+  "bytes": 871886
  },
  "money_sources__NGA": {
   "title": "Every line of the IMF depository corporations survey for Nigeria, every period, in its own currency",
@@ -2353,17 +2353,17 @@
  },
  "money_sources__PAK": {
   "title": "Every line of the IMF depository corporations survey for Pakistan, every period, in its own currency",
-  "rows": 7104,
+  "rows": 7130,
   "first": "2001-12-31",
-  "last": "2026-07-31",
-  "bytes": 866904
+  "last": "2026-10-31",
+  "bytes": 870088
  },
  "money_sources__PHL": {
   "title": "Every line of the IMF depository corporations survey for Philippines, every period, in its own currency",
-  "rows": 6942,
+  "rows": 7037,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 870677
+  "last": "2026-09-30",
+  "bytes": 882624
  },
  "money_sources__SAU": {
   "title": "Every line of the IMF depository corporations survey for Saudi Arabia, every period, in its own currency",
@@ -2374,10 +2374,10 @@
  },
  "money_sources__THA": {
   "title": "Every line of the IMF depository corporations survey for Thailand, every period, in its own currency",
-  "rows": 7080,
+  "rows": 7152,
   "first": "2001-12-31",
-  "last": "2026-06-30",
-  "bytes": 867570
+  "last": "2026-09-30",
+  "bytes": 876410
  },
  "money_sources__TUR": {
   "title": "Every line of the IMF depository corporations survey for T\u00fcrkiye, every period, in its own currency",
@@ -2395,17 +2395,17 @@
  },
  "money_sources__ZAF": {
   "title": "Every line of the IMF depository corporations survey for South Africa, every period, in its own currency",
-  "rows": 7058,
+  "rows": 7060,
   "first": "2001-12-31",
-  "last": "2026-07-31",
-  "bytes": 891180
+  "last": "2026-09-30",
+  "bytes": 891414
  },
  "world_money_usd": {
   "title": "Every economy and month behind world money in dollars: amount in its own currency, the rate, the dollar amount",
-  "rows": 48422,
+  "rows": 48869,
   "first": "1956-07",
-  "last": "2026-08",
-  "bytes": 3351563
+  "last": "2026-10",
+  "bytes": 3383497
  },
  "world_debt_usd__private": {
   "title": "Every economy and year behind world private debt (loans and debt securities of households and companies) in dollars: share of GDP, GDP, the rate, the dollar amount",
@@ -2416,10 +2416,10 @@
  },
  "world_debt_usd__government": {
   "title": "Every economy and year behind world government debt in dollars: share of GDP, GDP, the rate, the dollar amount",
-  "rows": 8281,
+  "rows": 8282,
   "first": "1950",
   "last": "2024",
-  "bytes": 780466
+  "bytes": 780629
  },
  "us_gov__treasury_statement_table_9": {
   "title": "Every line of the Monthly Treasury Statement's receipts by source and outlays by purpose, every month",
@@ -2447,7 +2447,7 @@
   "rows": 9262,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 1412154
+  "bytes": 1412143
  },
  "world_ledger_gaps": {
   "title": "The pools of financial wealth we know exist and cannot yet show, and why",
@@ -2461,7 +2461,7 @@
   "rows": 10605,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 1787339
+  "bytes": 1787337
  },
  "world_debt_securities": {
   "title": "Every economy and quarter behind the world's debt securities: the total and the issuer split, face value",
@@ -2475,6 +2475,6 @@
   "rows": 123626,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 22869932
+  "bytes": 22869943
  }
 }
