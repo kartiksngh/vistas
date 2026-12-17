@@ -190,10 +190,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 27,
   "flows_from": "1997-12-31",
-  "bytes": 48647
+  "bytes": 49011
  },
  {
   "key": "jp_owner_types__JP_GOVERNMENT_BONDS",
@@ -204,10 +204,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 30,
   "flows_from": "1997-12-31",
-  "bytes": 56113
+  "bytes": 56505
  },
  {
   "key": "jp_owner_types__JP_TREASURY_BILLS",
@@ -218,10 +218,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 25,
   "flows_from": "1997-12-31",
-  "bytes": 41697
+  "bytes": 41990
  },
  {
   "key": "jp_owner_types__JP_CORPORATE_BONDS",
@@ -232,10 +232,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 30,
   "flows_from": "1997-12-31",
-  "bytes": 50610
+  "bytes": 50979
  },
  {
   "key": "jp_owner_types__JP_INVESTMENT_TRUSTS",
@@ -246,10 +246,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 25,
   "flows_from": "1997-12-31",
-  "bytes": 43318
+  "bytes": 43637
  },
  {
   "key": "jp_owner_types__JP_LOCAL_GOVERNMENT_BONDS",
@@ -260,10 +260,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 28,
   "flows_from": "1997-12-31",
-  "bytes": 46572
+  "bytes": 46907
  },
  {
   "key": "jp_owner_types__JP_PUBLIC_CORPORATION_BONDS",
@@ -274,10 +274,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 29,
   "flows_from": "1997-12-31",
-  "bytes": 48426
+  "bytes": 48769
  },
  {
   "key": "jp_owner_types__JP_BANK_DEBENTURES",
@@ -288,10 +288,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 28,
   "flows_from": "1997-12-31",
-  "bytes": 44659
+  "bytes": 44943
  },
  {
   "key": "jp_owner_types__JP_TRANSFERABLE_DEPOSITS",
@@ -302,10 +302,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 29,
   "flows_from": "1997-12-31",
-  "bytes": 51089
+  "bytes": 51470
  },
  {
   "key": "jp_owner_types__JP_TIME_AND_SAVINGS_DEPOSITS",
@@ -316,10 +316,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 26,
   "flows_from": "1997-12-31",
-  "bytes": 48442
+  "bytes": 48799
  },
  {
   "key": "jp_owner_types__JP_CURRENCY",
@@ -330,10 +330,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 22,
   "flows_from": "1997-12-31",
-  "bytes": 34666
+  "bytes": 34897
  },
  {
   "key": "jp_owner_types__JP_CERTIFICATES_OF_DEPOSIT",
@@ -344,10 +344,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 27,
   "flows_from": "1997-12-31",
-  "bytes": 45310
+  "bytes": 45615
  },
  {
   "key": "jp_owner_types__JP_FOREIGN_CURRENCY_DEPOSITS",
@@ -358,10 +358,10 @@
   "freq": "Q",
   "unit": "\u00a5 bn",
   "first": "1997-12-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 23,
   "flows_from": "1997-12-31",
-  "bytes": 38727
+  "bytes": 39003
  },
  {
   "key": "uk_owner_types__UK_GILTS",
@@ -932,10 +932,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 82,
   "flows_from": "2023-02-28",
-  "bytes": 138522
+  "bytes": 140222
  },
  {
   "key": "foreign_owners__CORPORATE_BONDS",
@@ -946,10 +946,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 81,
   "flows_from": "2023-02-28",
-  "bytes": 131248
+  "bytes": 132752
  },
  {
   "key": "foreign_owners__AGENCY_GSE_SECURITIES",
@@ -960,10 +960,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 81,
   "flows_from": "2023-02-28",
-  "bytes": 125991
+  "bytes": 127393
  },
  {
   "key": "foreign_owners__US_TREASURY_LONG_TERM",
@@ -974,10 +974,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 81,
   "flows_from": "2023-02-28",
-  "bytes": 134537
+  "bytes": 136082
  },
  {
   "key": "americans_abroad__CORPORATE_EQUITY",
@@ -988,10 +988,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 78,
   "flows_from": "2023-02-28",
-  "bytes": 129508
+  "bytes": 131076
  },
  {
   "key": "americans_abroad__CORPORATE_BONDS",
@@ -1002,10 +1002,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 77,
   "flows_from": "2023-02-28",
-  "bytes": 124751
+  "bytes": 126190
  },
  {
   "key": "americans_abroad__GOVERNMENT_BONDS",
@@ -1016,10 +1016,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2020-01-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 77,
   "flows_from": "2023-02-28",
-  "bytes": 122020
+  "bytes": 123426
  },
  {
   "key": "foreign_owners_survey__ALL",
@@ -1184,10 +1184,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2000-03-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 56,
   "flows_from": null,
-  "bytes": 109068
+  "bytes": 109387
  },
  {
   "key": "gold_official",
@@ -5317,7 +5317,7 @@
   "last": "2026-09-30",
   "rows": 81,
   "flows_from": null,
-  "bytes": 209196
+  "bytes": 209198
  },
  {
   "key": "world_listed_equity",
@@ -5331,7 +5331,7 @@
   "last": "2026-09-30",
   "rows": 110,
   "flows_from": null,
-  "bytes": 242525
+  "bytes": 242526
  },
  {
   "key": "world_debt_securities",
@@ -5359,6 +5359,6 @@
   "last": "2026-09-30",
   "rows": 20,
   "flows_from": null,
-  "bytes": 63817
+  "bytes": 63818
  }
 ]
