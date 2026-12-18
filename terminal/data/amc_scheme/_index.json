@@ -1,12 +1,12 @@
 {
- "built": "2026-12-18T02:29:20",
+ "built": "2026-12-19T02:23:38",
  "months": 125,
  "last_month": "2026-11",
  "stocks": 1658,
  "schemes_kept": 188719,
  "scheme_series_below_floor": 15489,
  "keep_cr": 0.1,
- "stock_bytes": 124322958,
+ "stock_bytes": 124323070,
  "books_bytes": 688835,
- "seconds": 720
+ "seconds": 689
 }

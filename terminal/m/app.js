@@ -7042,7 +7042,7 @@ async function renderFundamentals() {
 
   // ============================================================ Module F: valuation snapshot (table)
   R.valsnap = () => {
-    const ROWS = [["pe", "P/E", "×", "pe"], ["pb", "P/B", "×", "pb"], ["ev_ebitda", "EV/EBITDA", "×", "ev_ebitda"],
+    const ROWS = [["pe", "P/E", "×", "pe"], ["pb", "P/B", "×", "pb"], ["pb_basis", "P/B from", "txt", null], ["ev_ebitda", "EV/EBITDA", "×", "ev_ebitda"],
       ["ev_sales", "EV/Sales", "×", "ev_sales"], ["mcap_sales", "Mcap/Sales", "×", "mcap_sales"],
       ["earnings_yield", "Earnings yield", "%", "earnings_yield"], ["fcf_yield", "FCF yield", "%", "fcf_yield"],
       ["mcap_collected_cr", "Market cap", "₹ cr", null],

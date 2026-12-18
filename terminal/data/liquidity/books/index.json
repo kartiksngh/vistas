@@ -1352,10 +1352,10 @@
   "freq": "M",
   "unit": "US$ bn",
   "first": "2003-07-30",
-  "last": "2026-12-09",
+  "last": "2026-12-16",
   "rows": 11,
   "flows_from": null,
-  "bytes": 30678
+  "bytes": 30677
  },
  {
   "key": "fed_reverse_repo_lenders",

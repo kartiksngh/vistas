@@ -162,17 +162,17 @@
  },
  "central_banks": {
   "title": "Central bank balance sheets and exchange rates, every observation",
-  "rows": 25228,
+  "rows": 25229,
   "first": "1971-01-04",
-  "last": "2026-12-11",
-  "bytes": 1673037
+  "last": "2026-12-16",
+  "bytes": 1673117
  },
  "us_net_liquidity": {
   "title": "US net liquidity and its three parts, every week",
-  "rows": 1252,
+  "rows": 1253,
   "first": "2002-12-18",
-  "last": "2026-12-09",
-  "bytes": 52193
+  "last": "2026-12-16",
+  "bytes": 52236
  },
  "dollar_credit": {
   "title": "Credit to borrowers outside each currency's home area, every quarter",
@@ -974,17 +974,17 @@
  },
  "fed_securities_held": {
   "title": "Every week of the Federal Reserve's securities holdings by type, at face value",
-  "rows": 10192,
+  "rows": 10201,
   "first": "2003-07-09",
-  "last": "2026-12-09",
-  "bytes": 992938
+  "last": "2026-12-16",
+  "bytes": 993819
  },
  "fed_reverse_repo_lenders": {
   "title": "Every business day of cash lent to the Federal Reserve overnight, in total and by kind of lender",
-  "rows": 6056,
+  "rows": 6057,
   "first": "2022-01-03",
-  "last": "2026-12-16",
-  "bytes": 455932
+  "last": "2026-12-17",
+  "bytes": 456012
  },
  "money__AUS": {
   "title": "Every month of broad and narrow money for Australia, in its own currency",
