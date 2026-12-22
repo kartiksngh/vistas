@@ -372,10 +372,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1987-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 11,
   "flows_from": "1987-03-31",
-  "bytes": 28188
+  "bytes": 28348
  },
  {
   "key": "uk_owner_types__UK_TREASURY_BILLS",
@@ -386,10 +386,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1987-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 11,
   "flows_from": "1987-03-31",
-  "bytes": 25508
+  "bytes": 25639
  },
  {
   "key": "uk_owner_types__UK_LISTED_SHARES",
@@ -400,10 +400,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 14,
   "flows_from": "1990-03-31",
-  "bytes": 32693
+  "bytes": 32886
  },
  {
   "key": "uk_owner_types__UK_CORPORATE_BONDS",
@@ -414,10 +414,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 13,
   "flows_from": "1990-03-31",
-  "bytes": 29706
+  "bytes": 29870
  },
  {
   "key": "uk_owner_types__UK_FUND_SHARES",
@@ -428,10 +428,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 11,
   "flows_from": "1990-03-31",
-  "bytes": 26085
+  "bytes": 26264
  },
  {
   "key": "uk_owner_types__UK_BANK_DEPOSITS",
@@ -442,10 +442,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 14,
   "flows_from": "1990-03-31",
-  "bytes": 34407
+  "bytes": 34607
  },
  {
   "key": "uk_owner_types__UK_OTHER_DEPOSITS",
@@ -456,10 +456,10 @@
   "freq": "Q",
   "unit": "\u00a3 bn",
   "first": "1987-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 13,
   "flows_from": "1987-03-31",
-  "bytes": 30005
+  "bytes": 30171
  },
  {
   "key": "ea_owner_types__I10__QSA_LISTED_SHARES",
@@ -820,10 +820,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 25,
   "flows_from": null,
-  "bytes": 34038
+  "bytes": 34241
  },
  {
   "key": "ca_owner_types__CA_GOVT_CANADA_BONDS",
@@ -834,10 +834,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 27,
   "flows_from": null,
-  "bytes": 35116
+  "bytes": 35322
  },
  {
   "key": "ca_owner_types__CA_GOVT_CANADA_SHORT_TERM",
@@ -848,10 +848,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 27,
   "flows_from": null,
-  "bytes": 33884
+  "bytes": 34042
  },
  {
   "key": "ca_owner_types__CA_PROVINCIAL_BONDS",
@@ -862,10 +862,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 27,
   "flows_from": null,
-  "bytes": 34817
+  "bytes": 34997
  },
  {
   "key": "ca_owner_types__CA_LOCAL_BONDS",
@@ -876,10 +876,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 19,
   "flows_from": null,
-  "bytes": 23952
+  "bytes": 24072
  },
  {
   "key": "ca_owner_types__CA_CORPORATE_BONDS",
@@ -890,10 +890,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 27,
   "flows_from": null,
-  "bytes": 35773
+  "bytes": 35970
  },
  {
   "key": "ca_owner_types__CA_MUTUAL_FUND_UNITS",
@@ -904,10 +904,10 @@
   "freq": "Q",
   "unit": "C$ bn",
   "first": "1990-03-31",
-  "last": "2026-06-30",
+  "last": "2026-09-30",
   "rows": 12,
   "flows_from": null,
-  "bytes": 17198
+  "bytes": 17293
  },
  {
   "key": "in_owner_types__listed_shares",
@@ -1201,7 +1201,7 @@
   "last": "2026-11-30",
   "rows": 88,
   "flows_from": "2000-01-31",
-  "bytes": 211715
+  "bytes": 211730
  },
  {
   "key": "reserve_currencies",
@@ -5359,6 +5359,6 @@
   "last": "2026-09-30",
   "rows": 20,
   "flows_from": null,
-  "bytes": 63818
+  "bytes": 63819
  }
 ]

@@ -148,24 +148,24 @@
  },
  "gold_official": {
   "title": "Official gold of every reporting central bank and government, every month",
-  "rows": 20993,
+  "rows": 20998,
   "first": "2000-01",
   "last": "2026-11",
-  "bytes": 2058154
+  "bytes": 2058641
  },
  "gold_us_funds_treasury": {
   "title": "Gold owned by the US Treasury and held by the two largest US gold funds",
-  "rows": 5734,
+  "rows": 5736,
   "first": "2004-11-18",
-  "last": "2026-12-18",
-  "bytes": 490556
+  "last": "2026-12-21",
+  "bytes": 490730
  },
  "central_banks": {
   "title": "Central bank balance sheets and exchange rates, every observation",
-  "rows": 25229,
+  "rows": 25240,
   "first": "1971-01-04",
-  "last": "2026-12-16",
-  "bytes": 1673117
+  "last": "2026-12-18",
+  "bytes": 1673812
  },
  "us_net_liquidity": {
   "title": "US net liquidity and its three parts, every week",
@@ -442,52 +442,52 @@
  },
  "uk_owner_types__UK_GILTS": {
   "title": "Every line of the UK Economic Accounts on who holds UK government gilts, every quarter",
-  "rows": 3792,
+  "rows": 3816,
   "first": "1987-03-31",
-  "last": "2026-06-30",
-  "bytes": 550162
+  "last": "2026-09-30",
+  "bytes": 553648
  },
  "uk_owner_types__UK_TREASURY_BILLS": {
   "title": "Every line of the UK Economic Accounts on who holds UK Treasury bills, every quarter",
-  "rows": 3476,
+  "rows": 3498,
   "first": "1987-03-31",
-  "last": "2026-06-30",
-  "bytes": 497790
+  "last": "2026-09-30",
+  "bytes": 500928
  },
  "uk_owner_types__UK_LISTED_SHARES": {
   "title": "Every line of the UK Economic Accounts on who holds listed UK shares, every quarter",
-  "rows": 3796,
+  "rows": 3822,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 540980
+  "last": "2026-09-30",
+  "bytes": 544679
  },
  "uk_owner_types__UK_CORPORATE_BONDS": {
   "title": "Every line of the UK Economic Accounts on who holds bonds issued by UK banks and companies, every quarter",
-  "rows": 3796,
+  "rows": 3822,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 545987
+  "last": "2026-09-30",
+  "bytes": 549715
  },
  "uk_owner_types__UK_FUND_SHARES": {
   "title": "Every line of the UK Economic Accounts on who holds UK investment fund shares, every quarter",
-  "rows": 2920,
+  "rows": 2940,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 426480
+  "last": "2026-09-30",
+  "bytes": 429408
  },
  "uk_owner_types__UK_BANK_DEPOSITS": {
   "title": "Every line of the UK Economic Accounts on who holds deposits with UK banks, every quarter",
-  "rows": 3796,
+  "rows": 3822,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 548086
+  "last": "2026-09-30",
+  "bytes": 551830
  },
  "uk_owner_types__UK_OTHER_DEPOSITS": {
   "title": "Every line of the UK Economic Accounts on who holds other deposits in the United Kingdom, every quarter",
-  "rows": 4108,
+  "rows": 4134,
   "first": "1987-03-31",
-  "last": "2026-06-30",
-  "bytes": 581593
+  "last": "2026-09-30",
+  "bytes": 585276
  },
  "ea_owner_types__I10__QSA_LISTED_SHARES": {
   "title": "Every line of the quarterly sector accounts on who holds listed shares issued in the euro area (21 countries), every quarter",
@@ -806,52 +806,52 @@
  },
  "ca_owner_types__CA_LISTED_SHARES": {
   "title": "Every line of Statistics Canada's balance sheets on who holds Canadian listed shares, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 526648
+  "last": "2026-09-30",
+  "bytes": 530271
  },
  "ca_owner_types__CA_GOVT_CANADA_BONDS": {
   "title": "Every line of Statistics Canada's balance sheets on who holds Government of Canada bonds, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 525987
+  "last": "2026-09-30",
+  "bytes": 529606
  },
  "ca_owner_types__CA_GOVT_CANADA_SHORT_TERM": {
   "title": "Every line of Statistics Canada's balance sheets on who holds Government of Canada short-term paper, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 524703
+  "last": "2026-09-30",
+  "bytes": 528272
  },
  "ca_owner_types__CA_PROVINCIAL_BONDS": {
   "title": "Every line of Statistics Canada's balance sheets on who holds provincial and territorial government bonds, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 525650
+  "last": "2026-09-30",
+  "bytes": 529242
  },
  "ca_owner_types__CA_LOCAL_BONDS": {
   "title": "Every line of Statistics Canada's balance sheets on who holds local government bonds, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 521354
+  "last": "2026-09-30",
+  "bytes": 524915
  },
  "ca_owner_types__CA_CORPORATE_BONDS": {
   "title": "Every line of Statistics Canada's balance sheets on who holds other Canadian bonds, mostly corporate, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 526682
+  "last": "2026-09-30",
+  "bytes": 530290
  },
  "ca_owner_types__CA_MUTUAL_FUND_UNITS": {
   "title": "Every line of Statistics Canada's balance sheets on who holds Canadian mutual fund units, every quarter",
-  "rows": 4380,
+  "rows": 4410,
   "first": "1990-03-31",
-  "last": "2026-06-30",
-  "bytes": 520672
+  "last": "2026-09-30",
+  "bytes": 524239
  },
  "bank_credit_by_lender": {
   "title": "Every BIS row on banks' cross-border claims and liabilities, by reporting country",
@@ -981,10 +981,10 @@
  },
  "fed_reverse_repo_lenders": {
   "title": "Every business day of cash lent to the Federal Reserve overnight, in total and by kind of lender",
-  "rows": 6058,
+  "rows": 6059,
   "first": "2022-01-03",
-  "last": "2026-12-18",
-  "bytes": 456091
+  "last": "2026-12-21",
+  "bytes": 456170
  },
  "money__AUS": {
   "title": "Every month of broad and narrow money for Australia, in its own currency",
@@ -2447,7 +2447,7 @@
   "rows": 9262,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 1411771
+  "bytes": 1411208
  },
  "world_ledger_gaps": {
   "title": "The pools of financial wealth we know exist and cannot yet show, and why",
@@ -2472,9 +2472,9 @@
  },
  "world_owners": {
   "title": "Every owner line behind 'Who owns the world': the pool, the published line, the amount in its own currency, the rate and the dollar amount",
-  "rows": 123626,
+  "rows": 123633,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 22865937
+  "bytes": 22863599
  }
 }
