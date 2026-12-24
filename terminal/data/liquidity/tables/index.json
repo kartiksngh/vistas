@@ -981,10 +981,10 @@
  },
  "fed_reverse_repo_lenders": {
   "title": "Every business day of cash lent to the Federal Reserve overnight, in total and by kind of lender",
-  "rows": 6060,
+  "rows": 6061,
   "first": "2022-01-03",
-  "last": "2026-12-22",
-  "bytes": 456249
+  "last": "2026-12-23",
+  "bytes": 456328
  },
  "money__AUS": {
   "title": "Every month of broad and narrow money for Australia, in its own currency",
