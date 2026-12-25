@@ -148,17 +148,17 @@
  },
  "gold_official": {
   "title": "Official gold of every reporting central bank and government, every month",
-  "rows": 20998,
+  "rows": 21005,
   "first": "2000-01",
   "last": "2026-11",
-  "bytes": 2058641
+  "bytes": 2059365
  },
  "gold_us_funds_treasury": {
   "title": "Gold owned by the US Treasury and held by the two largest US gold funds",
-  "rows": 5736,
+  "rows": 5739,
   "first": "2004-11-18",
-  "last": "2026-12-21",
-  "bytes": 490730
+  "last": "2026-12-24",
+  "bytes": 490992
  },
  "central_banks": {
   "title": "Central bank balance sheets and exchange rates, every observation",
@@ -974,17 +974,17 @@
  },
  "fed_securities_held": {
   "title": "Every week of the Federal Reserve's securities holdings by type, at face value",
-  "rows": 10201,
+  "rows": 10210,
   "first": "2003-07-09",
-  "last": "2026-12-16",
-  "bytes": 993819
+  "last": "2026-12-23",
+  "bytes": 994700
  },
  "fed_reverse_repo_lenders": {
   "title": "Every business day of cash lent to the Federal Reserve overnight, in total and by kind of lender",
-  "rows": 6061,
+  "rows": 6062,
   "first": "2022-01-03",
-  "last": "2026-12-23",
-  "bytes": 456328
+  "last": "2026-12-24",
+  "bytes": 456406
  },
  "money__AUS": {
   "title": "Every month of broad and narrow money for Australia, in its own currency",
