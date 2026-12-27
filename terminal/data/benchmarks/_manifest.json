@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-21",
+ "asof": "2026-12-28",
  "mcap_period": "30Jun2026",
  "n_indices": 21,
  "indices": {
@@ -13,28 +13,28 @@
   "NIFTY NEXT 50": {
    "slug": "ind_niftynext50list",
    "n": 50,
-   "coverage": 1.0,
+   "coverage": 0.98,
    "broad": true,
    "low_confidence": false
   },
   "NIFTY 100": {
    "slug": "ind_nifty100list",
    "n": 100,
-   "coverage": 1.0,
+   "coverage": 0.99,
    "broad": true,
    "low_confidence": false
   },
   "NIFTY 200": {
    "slug": "ind_nifty200list",
    "n": 200,
-   "coverage": 0.995,
+   "coverage": 0.99,
    "broad": true,
    "low_confidence": false
   },
   "NIFTY 500": {
    "slug": "ind_nifty500list",
    "n": 500,
-   "coverage": 0.994,
+   "coverage": 0.992,
    "broad": true,
    "low_confidence": false
   },
@@ -69,7 +69,7 @@
   "NIFTY LARGEMIDCAP 250": {
    "slug": "ind_niftylargemidcap250list",
    "n": 250,
-   "coverage": 0.992,
+   "coverage": 0.988,
    "broad": true,
    "low_confidence": false
   },
@@ -118,7 +118,7 @@
   "NIFTY AUTO": {
    "slug": "ind_niftyautolist",
    "n": 15,
-   "coverage": 1.0,
+   "coverage": 0.933,
    "broad": false,
    "low_confidence": false
   },
