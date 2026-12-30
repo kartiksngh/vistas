@@ -1772,10 +1772,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 22272
+  "bytes": 22273
  },
  {
   "key": "futures_short__042601",
@@ -1786,7 +1786,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 22381
@@ -1800,7 +1800,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 22556
@@ -1814,7 +1814,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 22659
@@ -1828,7 +1828,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 22629
@@ -1842,7 +1842,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 22711
@@ -1856,10 +1856,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2016-03-22",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 13288
+  "bytes": 13289
  },
  {
   "key": "futures_short__043607",
@@ -1870,7 +1870,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2016-03-22",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 13251
@@ -1884,7 +1884,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 21643
@@ -1898,7 +1898,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 21974
@@ -1912,10 +1912,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2010-03-30",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 18020
+  "bytes": 18021
  },
  {
   "key": "futures_short__020604",
@@ -1926,10 +1926,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2010-03-30",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 18319
+  "bytes": 18318
  },
  {
   "key": "futures_long__134741",
@@ -1940,7 +1940,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2018-07-31",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 11002
@@ -1954,7 +1954,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2018-07-31",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 11069
@@ -1968,7 +1968,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 21313
@@ -1982,7 +1982,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 21381
@@ -1996,10 +1996,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 22670
+  "bytes": 22669
  },
  {
   "key": "futures_short__13874A",
@@ -2010,10 +2010,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 22536
+  "bytes": 22535
  },
  {
   "key": "futures_long__209742",
@@ -2024,7 +2024,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 20858
@@ -2038,7 +2038,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 20891
@@ -2052,10 +2052,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2017-08-29",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 11745
+  "bytes": 11743
  },
  {
   "key": "futures_short__239742",
@@ -2066,10 +2066,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2017-08-29",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 11819
+  "bytes": 11817
  },
  {
   "key": "futures_long__244042",
@@ -2080,10 +2080,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2011-06-28",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 17125
+  "bytes": 17124
  },
  {
   "key": "futures_short__244042",
@@ -2094,10 +2094,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2011-06-28",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 17075
+  "bytes": 17074
  },
  {
   "key": "futures_long__244041",
@@ -2108,10 +2108,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2011-06-28",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 16304
+  "bytes": 16303
  },
  {
   "key": "futures_short__244041",
@@ -2122,10 +2122,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2011-06-28",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 16232
+  "bytes": 16231
  },
  {
   "key": "futures_long__099741",
@@ -2136,7 +2136,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 20925
@@ -2150,7 +2150,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 20971
@@ -2164,10 +2164,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 20558
+  "bytes": 20557
  },
  {
   "key": "futures_short__097741",
@@ -2178,7 +2178,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 20445
@@ -2192,7 +2192,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 20294
@@ -2206,10 +2206,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 20473
+  "bytes": 20474
  },
  {
   "key": "futures_long__098662",
@@ -2220,7 +2220,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 19329
@@ -2234,7 +2234,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2006-06-27",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 19188
@@ -2248,7 +2248,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2009-06-30",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 18437
@@ -2262,7 +2262,7 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2009-06-30",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
   "bytes": 18399
@@ -2276,10 +2276,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2018-04-24",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 9830
+  "bytes": 9831
  },
  {
   "key": "futures_short__133741",
@@ -2290,10 +2290,10 @@
   "freq": "M",
   "unit": "contracts",
   "first": "2018-04-24",
-  "last": "2026-12-16",
+  "last": "2026-12-21",
   "rows": 7,
   "flows_from": null,
-  "bytes": 9744
+  "bytes": 9743
  },
  {
   "key": "bank_credit_by_lender",
@@ -3284,10 +3284,10 @@
   "freq": "Q",
   "unit": "R$ bn",
   "first": "2018-12-31",
-  "last": "2026-03-31",
+  "last": "2026-06-30",
   "rows": 3,
   "flows_from": null,
-  "bytes": 3640
+  "bytes": 3679
  },
  {
   "key": "nonres__BRA__F3",
@@ -3298,10 +3298,10 @@
   "freq": "Q",
   "unit": "R$ bn",
   "first": "2018-12-31",
-  "last": "2026-03-31",
+  "last": "2026-06-30",
   "rows": 3,
   "flows_from": null,
-  "bytes": 3463
+  "bytes": 3504
  },
  {
   "key": "nonres__CHE__F51",
@@ -4894,10 +4894,10 @@
   "freq": "M",
   "unit": "\u20b9 bn",
   "first": "2016-10-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 11,
   "flows_from": null,
-  "bytes": 19378
+  "bytes": 19503
  },
  {
   "key": "money_sources__JPN",
@@ -4950,10 +4950,10 @@
   "freq": "M",
   "unit": "R$ bn",
   "first": "2001-12-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 10,
   "flows_from": null,
-  "bytes": 33286
+  "bytes": 33388
  },
  {
   "key": "money_sources__MEX",
@@ -4964,10 +4964,10 @@
   "freq": "M",
   "unit": "Mex$ bn",
   "first": "2001-12-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 10,
   "flows_from": null,
-  "bytes": 34101
+  "bytes": 34206
  },
  {
   "key": "money_sources__IDN",
@@ -4978,10 +4978,10 @@
   "freq": "M",
   "unit": "Rp bn",
   "first": "2001-12-31",
-  "last": "2026-07-31",
+  "last": "2026-10-31",
   "rows": 10,
   "flows_from": null,
-  "bytes": 41083
+  "bytes": 41465
  },
  {
   "key": "money_sources__TUR",
@@ -5034,10 +5034,10 @@
   "freq": "M",
   "unit": "HK$ bn",
   "first": "2016-12-31",
-  "last": "2026-05-31",
+  "last": "2026-09-30",
   "rows": 8,
   "flows_from": null,
-  "bytes": 13939
+  "bytes": 14286
  },
  {
   "key": "money_sources__AUS",
@@ -5048,10 +5048,10 @@
   "freq": "M",
   "unit": "A$ bn",
   "first": "2001-12-31",
-  "last": "2026-07-31",
+  "last": "2026-10-31",
   "rows": 10,
   "flows_from": null,
-  "bytes": 32041
+  "bytes": 32338
  },
  {
   "key": "money_sources__KOR",
@@ -5076,10 +5076,10 @@
   "freq": "M",
   "unit": "\u0e3f bn",
   "first": "2001-12-31",
-  "last": "2026-09-30",
+  "last": "2026-10-31",
   "rows": 10,
   "flows_from": null,
-  "bytes": 34465
+  "bytes": 34570
  },
  {
   "key": "money_sources__MYS",
@@ -5107,7 +5107,7 @@
   "last": "2026-04-30",
   "rows": 11,
   "flows_from": null,
-  "bytes": 34933
+  "bytes": 34991
  },
  {
   "key": "money_sources__ARG",
@@ -5118,10 +5118,10 @@
   "freq": "M",
   "unit": "ARS bn",
   "first": "2017-01-31",
-  "last": "2026-08-31",
+  "last": "2026-10-31",
   "rows": 10,
   "flows_from": null,
-  "bytes": 16488
+  "bytes": 16721
  },
  {
   "key": "money_sources__EGY",
@@ -5191,7 +5191,7 @@
   "last": "2026-10-31",
   "rows": 22,
   "flows_from": null,
-  "bytes": 67307
+  "bytes": 67304
  },
  {
   "key": "world_debt_usd__private",
@@ -5317,7 +5317,7 @@
   "last": "2026-09-30",
   "rows": 81,
   "flows_from": null,
-  "bytes": 209198
+  "bytes": 209199
  },
  {
   "key": "world_listed_equity",
@@ -5359,6 +5359,6 @@
   "last": "2026-09-30",
   "rows": 20,
   "flows_from": null,
-  "bytes": 63819
+  "bytes": 63820
  }
 ]

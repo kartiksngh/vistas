@@ -967,10 +967,10 @@
  },
  "official_reserves_by_country": {
   "title": "Every line of each country's official reserves, every month, in US dollars",
-  "rows": 272192,
+  "rows": 272311,
   "first": "1996-08",
   "last": "2026-11",
-  "bytes": 37387154
+  "bytes": 37403432
  },
  "fed_securities_held": {
   "title": "Every week of the Federal Reserve's securities holdings by type, at face value",
@@ -981,10 +981,10 @@
  },
  "fed_reverse_repo_lenders": {
   "title": "Every business day of cash lent to the Federal Reserve overnight, in total and by kind of lender",
-  "rows": 6063,
+  "rows": 6064,
   "first": "2022-01-03",
-  "last": "2026-12-28",
-  "bytes": 456484
+  "last": "2026-12-29",
+  "bytes": 456563
  },
  "money__AUS": {
   "title": "Every month of broad and narrow money for Australia, in its own currency",
@@ -1184,269 +1184,269 @@
  },
  "futures_long__042601": {
   "title": "Every weekly CFTC report for 2-year Treasury note futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1927369
+  "last": "2026-12-21",
+  "bytes": 1929045
  },
  "futures_short__042601": {
   "title": "Every weekly CFTC report for 2-year Treasury note futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1938501
+  "last": "2026-12-21",
+  "bytes": 1940187
  },
  "futures_long__044601": {
   "title": "Every weekly CFTC report for 5-year Treasury note futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1929074
+  "last": "2026-12-21",
+  "bytes": 1930750
  },
  "futures_short__044601": {
   "title": "Every weekly CFTC report for 5-year Treasury note futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1940179
+  "last": "2026-12-21",
+  "bytes": 1941867
  },
  "futures_long__043602": {
   "title": "Every weekly CFTC report for 10-year Treasury note futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1940829
+  "last": "2026-12-21",
+  "bytes": 1942517
  },
  "futures_short__043602": {
   "title": "Every weekly CFTC report for 10-year Treasury note futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1951844
+  "last": "2026-12-21",
+  "bytes": 1953542
  },
  "futures_long__043607": {
   "title": "Every weekly CFTC report for Ultra 10-year Treasury note futures: long and spread positions by kind of trader, and open interest",
-  "rows": 5620,
+  "rows": 5630,
   "first": "2016-03-08",
-  "last": "2026-12-16",
-  "bytes": 990996
+  "last": "2026-12-21",
+  "bytes": 992692
  },
  "futures_short__043607": {
   "title": "Every weekly CFTC report for Ultra 10-year Treasury note futures: short and spread positions by kind of trader, and open interest",
-  "rows": 5620,
+  "rows": 5630,
   "first": "2016-03-08",
-  "last": "2026-12-16",
-  "bytes": 996410
+  "last": "2026-12-21",
+  "bytes": 998115
  },
  "futures_long__020601": {
   "title": "Every weekly CFTC report for Treasury bond futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1857774
+  "last": "2026-12-21",
+  "bytes": 1859418
  },
  "futures_short__020601": {
   "title": "Every weekly CFTC report for Treasury bond futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1869813
+  "last": "2026-12-21",
+  "bytes": 1871468
  },
  "futures_long__020604": {
   "title": "Every weekly CFTC report for Ultra Treasury bond futures: long and spread positions by kind of trader, and open interest",
-  "rows": 8780,
+  "rows": 8790,
   "first": "2010-03-02",
-  "last": "2026-12-16",
-  "bytes": 1577196
+  "last": "2026-12-21",
+  "bytes": 1578897
  },
  "futures_short__020604": {
   "title": "Every weekly CFTC report for Ultra Treasury bond futures: short and spread positions by kind of trader, and open interest",
-  "rows": 8780,
+  "rows": 8790,
   "first": "2010-03-02",
-  "last": "2026-12-16",
-  "bytes": 1587230
+  "last": "2026-12-21",
+  "bytes": 1588941
  },
  "futures_long__134741": {
   "title": "Every weekly CFTC report for Three-month SOFR futures: long and spread positions by kind of trader, and open interest",
-  "rows": 4390,
+  "rows": 4400,
   "first": "2018-07-24",
-  "last": "2026-12-16",
-  "bytes": 727279
+  "last": "2026-12-21",
+  "bytes": 728922
  },
  "futures_short__134741": {
   "title": "Every weekly CFTC report for Three-month SOFR futures: short and spread positions by kind of trader, and open interest",
-  "rows": 4390,
+  "rows": 4400,
   "first": "2018-07-24",
-  "last": "2026-12-16",
-  "bytes": 731871
+  "last": "2026-12-21",
+  "bytes": 733525
  },
  "futures_long__045601": {
   "title": "Every weekly CFTC report for Federal funds futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1772413
+  "last": "2026-12-21",
+  "bytes": 1773978
  },
  "futures_short__045601": {
   "title": "Every weekly CFTC report for Federal funds futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1783547
+  "last": "2026-12-21",
+  "bytes": 1785121
  },
  "futures_long__13874A": {
   "title": "Every weekly CFTC report for E-mini S&P 500 futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1852023
+  "last": "2026-12-21",
+  "bytes": 1853648
  },
  "futures_short__13874A": {
   "title": "Every weekly CFTC report for E-mini S&P 500 futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1862136
+  "last": "2026-12-21",
+  "bytes": 1863770
  },
  "futures_long__209742": {
   "title": "Every weekly CFTC report for Nasdaq mini futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1952781
+  "last": "2026-12-21",
+  "bytes": 1954456
  },
  "futures_short__209742": {
   "title": "Every weekly CFTC report for Nasdaq mini futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1963598
+  "last": "2026-12-21",
+  "bytes": 1965284
  },
  "futures_long__239742": {
   "title": "Every weekly CFTC report for Russell E-mini futures: long and spread positions by kind of trader, and open interest",
-  "rows": 6080,
+  "rows": 6090,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1057754
+  "last": "2026-12-21",
+  "bytes": 1059410
  },
  "futures_short__239742": {
   "title": "Every weekly CFTC report for Russell E-mini futures: short and spread positions by kind of trader, and open interest",
-  "rows": 6080,
+  "rows": 6090,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1064367
+  "last": "2026-12-21",
+  "bytes": 1066033
  },
  "futures_long__244042": {
   "title": "Every weekly CFTC report for MSCI Emerging Markets index futures: long and spread positions by kind of trader, and open interest",
-  "rows": 8110,
+  "rows": 8120,
   "first": "2011-06-14",
-  "last": "2026-12-16",
-  "bytes": 1380827
+  "last": "2026-12-21",
+  "bytes": 1382467
  },
  "futures_short__244042": {
   "title": "Every weekly CFTC report for MSCI Emerging Markets index futures: short and spread positions by kind of trader, and open interest",
-  "rows": 8110,
+  "rows": 8120,
   "first": "2011-06-14",
-  "last": "2026-12-16",
-  "bytes": 1388764
+  "last": "2026-12-21",
+  "bytes": 1390415
  },
  "futures_long__244041": {
   "title": "Every weekly CFTC report for MSCI EAFE index futures: long and spread positions by kind of trader, and open interest",
-  "rows": 8110,
+  "rows": 8120,
   "first": "2011-06-14",
-  "last": "2026-12-16",
-  "bytes": 1252822
+  "last": "2026-12-21",
+  "bytes": 1254307
  },
  "futures_short__244041": {
   "title": "Every weekly CFTC report for MSCI EAFE index futures: short and spread positions by kind of trader, and open interest",
-  "rows": 8110,
+  "rows": 8120,
   "first": "2011-06-14",
-  "last": "2026-12-16",
-  "bytes": 1260586
+  "last": "2026-12-21",
+  "bytes": 1262080
  },
  "futures_long__099741": {
   "title": "Every weekly CFTC report for Euro futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1721803
+  "last": "2026-12-21",
+  "bytes": 1723403
  },
  "futures_short__099741": {
   "title": "Every weekly CFTC report for Euro futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1732649
+  "last": "2026-12-21",
+  "bytes": 1734260
  },
  "futures_long__097741": {
   "title": "Every weekly CFTC report for Japanese yen futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1802792
+  "last": "2026-12-21",
+  "bytes": 1804468
  },
  "futures_short__097741": {
   "title": "Every weekly CFTC report for Japanese yen futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1813006
+  "last": "2026-12-21",
+  "bytes": 1814692
  },
  "futures_long__096742": {
   "title": "Every weekly CFTC report for British pound futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1842921
+  "last": "2026-12-21",
+  "bytes": 1844559
  },
  "futures_short__096742": {
   "title": "Every weekly CFTC report for British pound futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1854272
+  "last": "2026-12-21",
+  "bytes": 1855924
  },
  "futures_long__098662": {
   "title": "Every weekly CFTC report for US dollar index futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1688973
+  "last": "2026-12-21",
+  "bytes": 1690478
  },
  "futures_short__098662": {
   "title": "Every weekly CFTC report for US dollar index futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10720,
+  "rows": 10730,
   "first": "2006-06-13",
-  "last": "2026-12-16",
-  "bytes": 1699068
+  "last": "2026-12-21",
+  "bytes": 1700583
  },
  "futures_long__1170E1": {
   "title": "Every weekly CFTC report for VIX volatility futures: long and spread positions by kind of trader, and open interest",
-  "rows": 10310,
+  "rows": 10320,
   "first": "2006-08-29",
-  "last": "2026-12-16",
-  "bytes": 1521649
+  "last": "2026-12-21",
+  "bytes": 1523117
  },
  "futures_short__1170E1": {
   "title": "Every weekly CFTC report for VIX volatility futures: short and spread positions by kind of trader, and open interest",
-  "rows": 10310,
+  "rows": 10320,
   "first": "2006-08-29",
-  "last": "2026-12-16",
-  "bytes": 1531539
+  "last": "2026-12-21",
+  "bytes": 1533017
  },
  "futures_long__133741": {
   "title": "Every weekly CFTC report for Bitcoin futures: long and spread positions by kind of trader, and open interest",
-  "rows": 4550,
+  "rows": 4560,
   "first": "2018-04-10",
-  "last": "2026-12-16",
-  "bytes": 656843
+  "last": "2026-12-21",
+  "bytes": 658288
  },
  "futures_short__133741": {
   "title": "Every weekly CFTC report for Bitcoin futures: short and spread positions by kind of trader, and open interest",
-  "rows": 4550,
+  "rows": 4560,
   "first": "2018-04-10",
-  "last": "2026-12-16",
-  "bytes": 660993
+  "last": "2026-12-21",
+  "bytes": 662448
  },
  "intl_debt_by_nationality": {
   "title": "Every BIS international debt securities row by the borrower's nationality, every quarter",
@@ -1856,17 +1856,17 @@
  },
  "nonres__BRA__F51": {
   "title": "Every OECD balance-sheet line for Brazil F51, every quarter",
-  "rows": 120,
+  "rows": 124,
   "first": "2018-12-31",
-  "last": "2026-03-31",
-  "bytes": 13038
+  "last": "2026-06-30",
+  "bytes": 13444
  },
  "nonres__BRA__F3": {
   "title": "Every OECD balance-sheet line for Brazil F3, every quarter",
-  "rows": 120,
+  "rows": 124,
   "first": "2018-12-31",
-  "last": "2026-03-31",
-  "bytes": 12764
+  "last": "2026-06-30",
+  "bytes": 13164
  },
  "nonres__CHE__F51": {
   "title": "Every OECD balance-sheet line for Switzerland F51, every quarter",
@@ -2248,17 +2248,17 @@
  },
  "money_sources__ARG": {
   "title": "Every line of the IMF depository corporations survey for Argentina, every period, in its own currency",
-  "rows": 3808,
+  "rows": 3880,
   "first": "2010-01-31",
-  "last": "2026-08-31",
-  "bytes": 470324
+  "last": "2026-10-31",
+  "bytes": 479294
  },
  "money_sources__AUS": {
   "title": "Every line of the IMF depository corporations survey for Australia, every period, in its own currency",
-  "rows": 7107,
+  "rows": 7176,
   "first": "2001-12-31",
   "last": "2026-10-31",
-  "bytes": 873712
+  "bytes": 882239
  },
  "money_sources__BGD": {
   "title": "Every line of the IMF depository corporations survey for Bangladesh, every period, in its own currency",
@@ -2269,10 +2269,10 @@
  },
  "money_sources__BRA": {
   "title": "Every line of the IMF depository corporations survey for Brazil, every period, in its own currency",
-  "rows": 7152,
+  "rows": 7176,
   "first": "2001-12-31",
-  "last": "2026-09-30",
-  "bytes": 860323
+  "last": "2026-10-31",
+  "bytes": 863222
  },
  "money_sources__CHE": {
   "title": "Every line of the IMF depository corporations survey for Switzerland, every period, in its own currency",
@@ -2297,24 +2297,24 @@
  },
  "money_sources__HKG": {
   "title": "Every line of the IMF depository corporations survey for Hong Kong, every period, in its own currency",
-  "rows": 2739,
+  "rows": 2832,
   "first": "2016-12-31",
-  "last": "2026-08-31",
-  "bytes": 337277
+  "last": "2026-09-30",
+  "bytes": 348729
  },
  "money_sources__IDN": {
   "title": "Every line of the IMF depository corporations survey for Indonesia, every period, in its own currency",
-  "rows": 7106,
+  "rows": 7176,
   "first": "2001-12-31",
-  "last": "2026-09-30",
-  "bytes": 893604
+  "last": "2026-10-31",
+  "bytes": 902488
  },
  "money_sources__IND": {
   "title": "Every line of the IMF depository corporations survey for India, every period, in its own currency",
-  "rows": 2880,
+  "rows": 2904,
   "first": "2016-10-31",
-  "last": "2026-09-30",
-  "bytes": 344815
+  "last": "2026-10-31",
+  "bytes": 347687
  },
  "money_sources__JPN": {
   "title": "Every line of the IMF depository corporations survey for Japan, every period, in its own currency",
@@ -2332,10 +2332,10 @@
  },
  "money_sources__MEX": {
   "title": "Every line of the IMF depository corporations survey for Mexico, every period, in its own currency",
-  "rows": 7152,
+  "rows": 7176,
   "first": "2001-12-31",
-  "last": "2026-09-30",
-  "bytes": 858821
+  "last": "2026-10-31",
+  "bytes": 861714
  },
  "money_sources__MYS": {
   "title": "Every line of the IMF depository corporations survey for Malaysia, every period, in its own currency",
@@ -2360,10 +2360,10 @@
  },
  "money_sources__PHL": {
   "title": "Every line of the IMF depository corporations survey for Philippines, every period, in its own currency",
-  "rows": 7037,
+  "rows": 7038,
   "first": "2001-12-31",
-  "last": "2026-09-30",
-  "bytes": 882624
+  "last": "2026-10-31",
+  "bytes": 882740
  },
  "money_sources__SAU": {
   "title": "Every line of the IMF depository corporations survey for Saudi Arabia, every period, in its own currency",
@@ -2374,10 +2374,10 @@
  },
  "money_sources__THA": {
   "title": "Every line of the IMF depository corporations survey for Thailand, every period, in its own currency",
-  "rows": 7152,
+  "rows": 7176,
   "first": "2001-12-31",
-  "last": "2026-09-30",
-  "bytes": 876410
+  "last": "2026-10-31",
+  "bytes": 879357
  },
  "money_sources__TUR": {
   "title": "Every line of the IMF depository corporations survey for T\u00fcrkiye, every period, in its own currency",
@@ -2402,10 +2402,10 @@
  },
  "world_money_usd": {
   "title": "Every economy and month behind world money in dollars: amount in its own currency, the rate, the dollar amount",
-  "rows": 48869,
+  "rows": 48918,
   "first": "1956-07",
   "last": "2026-10",
-  "bytes": 3383497
+  "bytes": 3386976
  },
  "world_debt_usd__private": {
   "title": "Every economy and year behind world private debt (loans and debt securities of households and companies) in dollars: share of GDP, GDP, the rate, the dollar amount",
@@ -2447,7 +2447,7 @@
   "rows": 9262,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 1411208
+  "bytes": 1411114
  },
  "world_ledger_gaps": {
   "title": "The pools of financial wealth we know exist and cannot yet show, and why",
@@ -2475,6 +2475,6 @@
   "rows": 123633,
   "first": "1945-12-31",
   "last": "2026-09-30",
-  "bytes": 22863599
+  "bytes": 22863515
  }
 }
